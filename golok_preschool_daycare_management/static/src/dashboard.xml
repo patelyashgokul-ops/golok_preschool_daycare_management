@@ -12,7 +12,7 @@
                             <div t-if="d and d.stamp" class="gd_stamp">Updated <t t-out="d.stamp"/></div>
                         </div>
                         <button class="gd_refresh" t-on-click="this.refresh" t-att-disabled="s.busy">
-                            <i class="fa fa-refresh me-2"/>Refresh
+                            <i class="oi me-2" data-icon="refresh"/>Refresh
                         </button>
                     </header>
                     <fieldset t-if="d and d.centre" t-att-disabled="s.busy">
@@ -42,8 +42,8 @@
                         <div class="gd_grid">
                             <button t-foreach="d.cards" t-as="card" t-key="card.key" t-att-data-key="card.key"
                                     t-on-click="() => this.open(card)" class="gd_card">
-                                <span class="gd_label"><i t-att-class="'fa fa-' + (this.icons[card.key] || 'money')"/>
-                                    <t t-out="card.label"/><i class="fa fa-angle-right ms-auto"/></span>
+                                <span class="gd_label"><i class="oi" t-att-data-icon="this.icons[card.key] || 'payments'"/>
+                                    <t t-out="card.label"/><i class="oi ms-auto" data-icon="chevron_right"/></span>
                                 <strong t-out="card.value"/>
                                 <span class="gd_detail" t-out="card.detail"/>
                             </button>

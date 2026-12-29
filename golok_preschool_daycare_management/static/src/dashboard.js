@@ -11,8 +11,8 @@ class DaycareDashboard extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = proxy({ data: null, busy: true, error: "", centre: false, room: false, start: "", end: "" });
-        this.icons = { children: "users", bookings: "calendar", attendance: "clock-o", pickup: "check-circle-o",
-            places: "building-o", extra: "hourglass-half", posted: "file-text-o" };
+        this.icons = { children: "group", bookings: "calendar_month", attendance: "schedule", pickup: "check_circle",
+            places: "meeting_room", extra: "hourglass_empty", posted: "receipt_long" };
         onMounted(() => {
             this.refresh();
             this.timer = setInterval(() => {
