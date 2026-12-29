@@ -50,6 +50,31 @@ class TestInvoices(BillingFixture, TransactionCase):
         self.assertEqual(move.daycare_sources.charge_id, wizard.charge_ids)
         self.assertEqual(self.reviewed().charge_ids.kind, "monthly")
 
+    def test_t72_monthly_replacement_invoice(self):
+        replacement = self.replace(self.assignment, "monthly", 9100)
+        wizard = self.reviewed(assignment_id=replacement.id)
+        move = self.draft(wizard)
+        self.assertEqual(move.amount_total, 8000)
+        self.assertFalse(self.reviewed().charge_ids)
+
+    def test_t73_hourly_invoice(self):
+        self.assignment.action_archive()
+        assignment = self.replace(self.assignment, "hourly", 200)
+        with freeze_time(START):
+            self.finish(self.check_in(assignment, 65))
+        move = self.draft(self.reviewed(assignment_id=assignment.id))
+        self.assertEqual(move.invoice_line_ids.quantity, 1.5)
+        self.assertEqual(move.amount_total, 300)
+
+    def test_t74_journal_and_native_access(self):
+        invalid = self.reviewed(journal_id=self.bank.id)
+        with self.assertRaises(ValidationError):
+            invalid.action_invoice()
+        self.assertEqual(invalid.charge_ids.state, "unbilled")
+        self.accountant.sudo().write({"group_ids": [Command.unlink(self.env.ref("account.group_account_invoice").id)]})
+        with self.assertRaises(AccessError):
+            invalid.action_invoice()
+
     def test_t75_draft(self):
         self.demo()
         wizard = self.reviewed()
@@ -71,6 +96,8 @@ class TestInvoices(BillingFixture, TransactionCase):
         move = self.draft(wizard)
         move.action_post()
         self.assertEqual(move.state, "posted")
+        with self.assertRaises(ValidationError):
+            move.invoice_line_ids[0].write({"price_unit": 1})
         self.assertEqual(set(wizard.charge_ids.mapped("state")), {"billed"})
         self.assertEqual((move.amount_tax, move.amount_total, move.amount_residual), (0, 8150, 8150))
         method = self.bank.inbound_payment_method_line_ids.filtered(lambda m: m.code == "manual")[:1]

@@ -129,6 +129,11 @@ class Invoice(models.Model):
             raise AccessError(_("The daycare centre is fixed at invoice creation."))
         if not ({"state", "move_type", "partner_id", "company_id", "currency_id", "reversed_entry_id"} & vals.keys()):
             return super().write(vals)
+        if vals.get("reversed_entry_id"):
+            origin = self.browse(vals["reversed_entry_id"])
+            origin.check_access("read")
+            if origin.daycare_centre_id and any(move.daycare_centre_id != origin.daycare_centre_id for move in self):
+                raise AccessError(_("Use the native credit note action on the original daycare invoice."))
         managed = self.filtered("daycare_centre_id")
         if not managed:
             return super().write(vals)
@@ -186,3 +191,14 @@ class Invoice(models.Model):
     def _retain_daycare(self):
         if self.filtered("daycare_centre_id"):
             raise AccessError(_("Cancel daycare documents to retain their billing history."))
+
+class InvoiceLine(models.Model):
+    _inherit = "account.move.line"
+
+    def write(self, vals):
+        if {"product_id", "price_unit", "quantity", "discount", "tax_ids", "balance",
+                "debit", "credit", "amount_currency", "move_id"} & vals.keys():
+            for line in self:
+                if line.move_id.daycare_centre_id and line.move_id.state == "posted":
+                    raise ValidationError(_("Use a credit note to correct a posted daycare invoice."))
+        return super().write(vals)
