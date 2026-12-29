@@ -9,3 +9,4 @@ from . import daily
 from . import pickup
 from . import billing
 from . import invoice
+from . import dashboard

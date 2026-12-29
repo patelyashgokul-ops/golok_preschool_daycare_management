@@ -1,0 +1,344 @@
+<odoo>
+    <record id="action_dashboard" model="ir.actions.client">
+        <field name="name">Centre Overview</field>
+        <field name="tag">golok_daycare_dashboard</field>
+    </record>
+    <record id="occupancy_list" model="ir.ui.view">
+        <field name="name">daycare.room.occupancy_list</field>
+        <field name="model">daycare.room</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" export_xlsx="0">
+                <field name="name"/>
+                <field name="centre_id"/>
+                <field name="caregiver_id"/>
+                <field name="capacity"/>
+                <field name="reserved_now"/>
+                <field name="present_now"/>
+                <field name="available_now"/>
+                <field name="conflict"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_occupancy" model="ir.actions.act_window">
+        <field name="name">Room Occupancy</field>
+        <field name="res_model">daycare.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="occupancy_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="attendance_report_list" model="ir.ui.view">
+        <field name="name">daycare.attendance.attendance_report_list</field>
+        <field name="model">daycare.attendance</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" export_xlsx="0">
+                <field name="child_id"/>
+                <field name="room_id"/>
+                <field name="centre_id"/>
+                <field name="arrival"/>
+                <field name="departure"/>
+                <field name="actual_minutes"/>
+                <field name="checked_in_by"/>
+                <field name="closed_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_visits" model="ir.actions.act_window">
+        <field name="name">Attendance Register</field>
+        <field name="res_model">daycare.attendance</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="attendance_report_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="outstanding_list" model="ir.ui.view">
+        <field name="name">account.move.outstanding_list</field>
+        <field name="model">account.move</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" export_xlsx="0">
+                <field name="name"/>
+                <field name="daycare_centre_id"/>
+                <field name="invoice_date"/>
+                <field name="partner_id"/>
+                <field name="invoice_date_due"/>
+                <field name="currency_id"/>
+                <field name="amount_total"/>
+                <field name="amount_residual"/>
+                <field name="payment_state"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_due" model="ir.actions.act_window">
+        <field name="name">Outstanding Daycare Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="outstanding_list"/>
+        <field name="domain">[('daycare_centre_id','!=',False),('move_type','=','out_invoice'),('state','=','posted'),('amount_residual','&gt;',0)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="booking_analysis_pivot" model="ir.ui.view">
+        <field name="name">daycare.booking.booking_analysis_pivot</field>
+        <field name="model">daycare.booking</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <pivot string="Bookings">
+                <field name="centre_id" type="row"/>
+                <field name="room_id" type="row"/>
+                <field name="care_date" interval="month" type="col"/>
+                <field name="minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_booking_analysis" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">daycare.booking</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_id" ref="booking_analysis_pivot"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="extra_analysis_pivot" model="ir.ui.view">
+        <field name="name">daycare.extra.extra_analysis_pivot</field>
+        <field name="model">daycare.extra</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <pivot string="Extra Care">
+                <field name="centre_id" type="row"/>
+                <field name="state" type="row"/>
+                <field name="requested_end" interval="month" type="col"/>
+                <field name="billed_minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_extra_analysis" model="ir.actions.act_window">
+        <field name="name">Extra Care</field>
+        <field name="res_model">daycare.extra</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_id" ref="extra_analysis_pivot"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="monthly_pivot" model="ir.ui.view">
+        <field name="name">daycare.charge.monthly_pivot</field>
+        <field name="model">daycare.charge</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <pivot string="Monthly Billing">
+                <field name="currency_id" type="row"/>
+                <field name="centre_id" type="row"/>
+                <field name="kind" type="row"/>
+                <field name="period_start" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_monthly" model="ir.actions.act_window">
+        <field name="name">Monthly Billing</field>
+        <field name="res_model">daycare.charge</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_id" ref="monthly_pivot"/>
+        <field name="domain">[('state','in',['reserved','billed'])]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record id="daily_report_search" model="ir.ui.view">
+        <field name="name">daycare.daily.daily_report_search</field>
+        <field name="model">daycare.daily</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <search><field name="child_id"/><field name="room_id"/><field name="kind"/><field name="care_date"/><group><filter name="by_child_id" string="Child" context="{'group_by':'child_id'}"/><filter name="by_room_id" string="Room" context="{'group_by':'room_id'}"/><filter name="by_kind" string="Kind" context="{'group_by':'kind'}"/><filter name="by_care_date" string="Care Date" context="{'group_by':'care_date'}"/></group></search>
+        </field>
+    </record>
+    <record id="visits_report_search" model="ir.ui.view">
+        <field name="name">daycare.attendance.visits_report_search</field>
+        <field name="model">daycare.attendance</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <search><field name="child_id"/><field name="centre_id"/><field name="room_id"/><field name="arrival"/><group><filter name="by_child_id" string="Child" context="{'group_by':'child_id'}"/><filter name="by_centre_id" string="Centre" context="{'group_by':'centre_id'}"/><filter name="by_room_id" string="Room" context="{'group_by':'room_id'}"/><filter name="by_arrival" string="Arrival" context="{'group_by':'arrival'}"/></group></search>
+        </field>
+    </record>
+    <record id="handover_report_search" model="ir.ui.view">
+        <field name="name">daycare.handover.handover_report_search</field>
+        <field name="model">daycare.handover</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <search><field name="child_id"/><field name="person"/><field name="centre_id"/><field name="verified_at"/><group><filter name="by_child_id" string="Child" context="{'group_by':'child_id'}"/><filter name="by_person" string="Person" context="{'group_by':'person'}"/><filter name="by_centre_id" string="Centre" context="{'group_by':'centre_id'}"/><filter name="by_verified_at" string="Verified At" context="{'group_by':'verified_at'}"/></group></search>
+        </field>
+    </record>
+    <record id="room_report_search" model="ir.ui.view">
+        <field name="name">daycare.room.room_report_search</field>
+        <field name="model">daycare.room</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="centre_id"/><field name="caregiver_id"/><group><filter name="by_name" string="Name" context="{'group_by':'name'}"/><filter name="by_centre_id" string="Centre" context="{'group_by':'centre_id'}"/><filter name="by_caregiver_id" string="Caregiver" context="{'group_by':'caregiver_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="booking_mobile" model="ir.ui.view">
+        <field name="name">daycare.booking.booking_mobile</field>
+        <field name="model">daycare.booking</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" records_draggable="false">
+                <field name="centre_today"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="child_id" class="fw-bold fs-4 mb-2"/>
+                        <div><field name="care_date"/></div>
+                        <div><field name="room_id"/></div>
+                        <div><field name="start_at"/></div>
+                        <div><field name="approved_end"/></div>
+                        <div><field name="attendance_state"/></div>
+                        <button name="action_check_in" type="object" string="Check In" class="btn btn-primary" groups="golok_preschool_daycare_management.group_reception" invisible="attendance_state != 'expected' or not centre_today"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="pickup_mobile" model="ir.ui.view">
+        <field name="name">daycare.attendance.pickup_mobile</field>
+        <field name="model">daycare.attendance</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" records_draggable="false">
+                <field name="departure"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="child_id" class="fw-bold fs-4 mb-2"/>
+                        <div><field name="room_id"/></div>
+                        <div><field name="arrival"/></div>
+                        <button name="%(action_verify)d" type="action" string="Verify Pickup" class="btn btn-primary" groups="golok_preschool_daycare_management.group_reception" context="{'default_attendance_id':id}" invisible="departure"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="daily_mobile" model="ir.ui.view">
+        <field name="name">daycare.daily.daily_mobile</field>
+        <field name="model">daycare.daily</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" records_draggable="false">
+                
+                <templates>
+                    <t t-name="card">
+                        <field name="child_id" class="fw-bold fs-4 mb-2"/>
+                        <div><field name="room_id"/></div>
+                        <div><field name="occurred_at"/></div>
+                        <div><field name="kind"/></div>
+                        <div><field name="mood"/></div>
+                        <div><field name="current"/></div>
+                        
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="child_mobile" model="ir.ui.view">
+        <field name="name">daycare.child.child_mobile</field>
+        <field name="model">daycare.child</field>
+        <field name="priority">75</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" records_draggable="false">
+                
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-4 mb-2"/>
+                        <div><field name="registration"/></div>
+                        <div><field name="centre_id"/></div>
+                        <div><field name="age_group_id"/></div>
+                        <div><field name="state"/></div>
+                        
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="print_registration" model="ir.actions.report">
+        <field name="name">Child Registration</field>
+        <field name="model">daycare.child</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_preschool_daycare_management.registration_pdf</field>
+        <field name="binding_model_id" ref="model_daycare_child"/>
+        <field name="group_ids" eval="[(4, ref('group_manager')), (4, ref('group_admin'))]"/>
+    </record>
+    <template id="registration_pdf">
+        <html><head><meta charset="utf-8"/></head><body><main>
+            <div t-foreach="docs" t-as="doc" class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id">
+                <div style="padding:30px;color:#142D4C;font:16px Arial,sans-serif">
+                    <div style="background:#142D4C;color:#F8F5EC;padding:24px;border-bottom:5px solid #C6A15B">
+                        <strong t-out="doc.centre_id.name"/> · CONFIDENTIAL
+                        <h1 style="color:#F8F5EC">Child Registration</h1>
+                        Centre time · <span t-out="doc.centre_id.tz"/>
+                    </div>
+                    <table style="width:100%;margin-top:18px">
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Child</td><td t-out="doc.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Registration</td><td t-out="doc.registration"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Admission date</td><td t-out="doc.admission_date"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Age group</td><td t-out="doc.age_group_id.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Billing contact</td><td t-out="doc.billing_partner_id.name"/></tr>
+                    </table>
+                </div>
+            </div>
+        </main></body></html>
+    </template>
+    <record id="print_attendance" model="ir.actions.report">
+        <field name="name">Attendance Record</field>
+        <field name="model">daycare.attendance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_preschool_daycare_management.attendance_pdf</field>
+        <field name="binding_model_id" ref="model_daycare_attendance"/>
+        <field name="group_ids" eval="[(4, ref('group_manager')), (4, ref('group_admin'))]"/>
+    </record>
+    <template id="attendance_pdf">
+        <html><head><meta charset="utf-8"/></head><body><main>
+            <div t-foreach="docs" t-as="doc" class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id">
+                <div style="padding:30px;color:#142D4C;font:16px Arial,sans-serif">
+                    <div style="background:#142D4C;color:#F8F5EC;padding:24px;border-bottom:5px solid #C6A15B">
+                        <strong t-out="doc.centre_id.name"/> · CONFIDENTIAL
+                        <h1 style="color:#F8F5EC">Attendance Record</h1>
+                        Centre time · <span t-out="doc.centre_id.tz"/>
+                    </div>
+                    <table style="width:100%;margin-top:18px">
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Child</td><td t-out="doc.child_id.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Room</td><td t-out="doc.room_id.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Arrival</td><td t-out="stamp(doc.arrival, doc.centre_id)"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Departure</td><td t-out="stamp(doc.departure, doc.centre_id)"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Recorded minutes</td><td t-out="doc.actual_minutes"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Checked in by</td><td t-out="doc.checked_in_by.name"/></tr>
+                    </table>
+                </div>
+            </div>
+        </main></body></html>
+    </template>
+    <record id="print_pickup" model="ir.actions.report">
+        <field name="name">Pickup Record</field>
+        <field name="model">daycare.handover</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_preschool_daycare_management.pickup_pdf</field>
+        <field name="binding_model_id" ref="model_daycare_handover"/>
+        <field name="group_ids" eval="[(4, ref('group_manager')), (4, ref('group_admin'))]"/>
+    </record>
+    <template id="pickup_pdf">
+        <html><head><meta charset="utf-8"/></head><body><main>
+            <div t-foreach="docs" t-as="doc" class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id">
+                <div style="padding:30px;color:#142D4C;font:16px Arial,sans-serif">
+                    <div style="background:#142D4C;color:#F8F5EC;padding:24px;border-bottom:5px solid #C6A15B">
+                        <strong t-out="doc.centre_id.name"/> · CONFIDENTIAL
+                        <h1 style="color:#F8F5EC">Pickup Record</h1>
+                        Centre time · <span t-out="doc.centre_id.tz"/>
+                    </div>
+                    <table style="width:100%;margin-top:18px">
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Child</td><td t-out="doc.child_id.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Collected by</td><td t-out="doc.person"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Relationship</td><td t-out="doc.relationship"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Authorized by</td><td t-out="doc.guardian"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Verified by</td><td t-out="doc.verified_by.name"/></tr>
+                        <tr><td style="color:#58677a;width:38%;padding:12px 0">Handover</td><td t-out="stamp(doc.verified_at, doc.centre_id)"/></tr>
+                    </table>
+                </div>
+            </div>
+        </main></body></html>
+    </template>
+</odoo>

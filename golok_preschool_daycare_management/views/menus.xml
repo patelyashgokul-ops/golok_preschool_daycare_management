@@ -36,4 +36,13 @@
               groups="golok_preschool_daycare_management.group_accountant"/>
     <menuitem id="menu_invoices" name="Daycare Invoices" parent="menu_billing" action="action_invoices" sequence="15"
               groups="golok_preschool_daycare_management.group_accountant"/>
+    <menuitem id="menu_overview" name="Overview" parent="menu_daycare" action="action_dashboard" sequence="1"
+              groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_reception,golok_preschool_daycare_management.group_caregiver,golok_preschool_daycare_management.group_accountant"/>
+    <menuitem id="menu_reporting" name="Reports" parent="menu_daycare" sequence="50"/>
+    <menuitem id="menu_occupancy" name="Room Occupancy" parent="menu_reporting" action="action_occupancy" sequence="5"/>
+    <menuitem id="menu_visits" name="Attendance Register" parent="menu_reporting" action="action_visits" sequence="10"/>
+    <menuitem id="menu_booking_analysis" name="Bookings" parent="menu_reporting" action="action_booking_analysis" sequence="20"/>
+    <menuitem id="menu_extra_analysis" name="Extra Care" parent="menu_reporting" action="action_extra_analysis" sequence="30"/>
+    <menuitem id="menu_monthly" name="Monthly Billing" parent="menu_reporting" action="action_monthly" sequence="40" groups="golok_preschool_daycare_management.group_accountant"/>
+    <menuitem id="menu_due" name="Outstanding Invoices" parent="menu_reporting" action="action_due" sequence="50" groups="golok_preschool_daycare_management.group_accountant"/>
 </odoo>

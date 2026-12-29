@@ -125,7 +125,7 @@
     <record id="action_pickup_queue" model="ir.actions.act_window">
         <field name="name">Pickup Queue</field>
         <field name="res_model">daycare.attendance</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">list,kanban</field>
         <field name="view_id" ref="pickup_queue_list"/>
         <field name="domain">[('departure','=',False)]</field>
     </record>

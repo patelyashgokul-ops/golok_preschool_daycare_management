@@ -25,9 +25,15 @@
         "views/pickup.xml",
         "views/billing.xml",
         "views/invoice.xml",
+        "views/reports.xml",
         "views/menus.xml",
     ],
     "demo": ["demo/masters.xml", "demo/plans.xml"],
+    "assets": {
+        "web.assets_backend": ["golok_preschool_daycare_management/static/src/dashboard.js",
+                               "golok_preschool_daycare_management/static/src/dashboard.xml",
+                               "golok_preschool_daycare_management/static/src/dashboard.scss"],
+    },
     "application": True,
     "installable": True,
 }

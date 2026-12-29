@@ -108,7 +108,7 @@
     <record id="action_daily" model="ir.actions.act_window">
         <field name="name">Care Entries</field>
         <field name="res_model">daycare.daily</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
     </record>
     <record id="report_daily" model="ir.actions.report">
         <field name="name">Daily Care Summary</field>
