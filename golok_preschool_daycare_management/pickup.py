@@ -11,7 +11,7 @@ METHODS = [("known", "Personally recognized"), ("photo", "Matched authorization 
 
 def require_reception(env):
     if not env.user.has_group(PREFIX + "reception"):
-        raise AccessError(_("Only a receptionist can record or complete pickup."))
+        raise AccessError(env._("Only a receptionist can record or complete pickup."))
 
 
 class Guardian(models.Model):
@@ -146,20 +146,35 @@ class Pickup(models.TransientModel):
     child_id = fields.Many2one(related="attendance_id.child_id", compute_sudo=False)
     available_ids = fields.Many2many("daycare.pickup.authorization", compute="_compute_available")
     authorization_id = fields.Many2one("daycare.pickup.authorization", required=True)
-    relationship = fields.Char(related="authorization_id.relationship", compute_sudo=False)
-    phone = fields.Char(related="authorization_id.phone", compute_sudo=False)
-    photo = fields.Image(related="authorization_id.photo", compute_sudo=False, attachment=False)
-    evidence = fields.Char(related="authorization_id.evidence", compute_sudo=False)
+    relationship = fields.Char(compute="_compute_identity")
+    phone = fields.Char(compute="_compute_identity")
+    photo = fields.Image(compute="_compute_identity", attachment=False)
+    evidence = fields.Char(compute="_compute_identity")
     method = fields.Selection(METHODS, required=True)
     verified = fields.Boolean(string="I checked this person's identity in person")
+
+    @api.depends_context("uid")
+    @api.depends("attendance_id", "authorization_id")
+    def _compute_identity(self):
+        for wizard in self:
+            auth = wizard.authorization_id
+            if auth:
+                wizard._check_sources()
+            wizard.relationship = auth.relationship
+            wizard.phone = auth.phone
+            wizard.photo = auth.photo
+            wizard.evidence = auth.evidence
 
     @api.constrains("attendance_id", "authorization_id")
     def _check_sources(self):
         for wizard in self:
             wizard.attendance_id.check_access("read")
             wizard.authorization_id.check_access("read")
-            if wizard.attendance_id.centre_id != wizard.authorization_id.centre_id:
-                raise ValidationError(_("Select an authorization from the same centre as the visit."))
+            centre = wizard.authorization_id.centre_id
+            if (not wizard.attendance_id or centre != wizard.attendance_id.centre_id
+                    or self.env.uid not in centre.sudo().user_ids.ids
+                    or centre.company_id not in self.env.companies):
+                raise AccessError(_("Select a visit and authorization from your assigned centre."))
 
     @api.depends("attendance_id")
     def _compute_available(self):
@@ -181,8 +196,7 @@ class Pickup(models.TransientModel):
         if not visit or not auth or not self.verified or not self.method:
             raise ValidationError(_("Select an authorization and confirm physical identity verification."))
         with self.env.cr.savepoint():
-            visit.check_access("read")
-            auth.check_access("read")
+            self._check_sources()
             booking = visit.booking_id
             booking.check_access("write")
             # Same reservation order as check-in and transfers, then visit, permission and guardian.

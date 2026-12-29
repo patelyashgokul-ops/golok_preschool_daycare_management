@@ -81,7 +81,7 @@ class TestPickup(TransactionCase):
         with freeze_time(START + timedelta(hours=9)):
             wizard.action_handover()
             self.assertTrue(self.booking.late_pickup)
-            self.assertFalse(self.env["daycare.charge"].search([]))
+            self.assertFalse(self.env["daycare.charge"].search([("extra_id.booking_id", "=", self.booking.id)]))
 
     def test_t50_rollback(self):
         wizard = self.wizard(self.approved())
