@@ -111,6 +111,7 @@ class TestBilling(TransactionCase):
             self.assertEqual(self.env["daycare.charge"].search_count([("source_key", "=", row.source_key)]), 1)
 
     def test_t73_completed_nonmonthly(self):
+        self.room.write({'capacity': 3})
         for old, kind, minutes, quantity, rate in zip(self.assignments,
                 ("hourly", "half_day", "full_day"), (65, 240, 480), (1.5, 1, 1), (200, 350, 600)):
             old.action_archive()
@@ -149,3 +150,4 @@ class TestBilling(TransactionCase):
         self.centre.sudo().write({"user_ids": [Command.unlink(self.accountant.id)]})
         with self.assertRaises(AccessError):
             wizard.action_preview()
+
