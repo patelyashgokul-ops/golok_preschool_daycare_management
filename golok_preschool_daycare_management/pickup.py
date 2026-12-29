@@ -54,6 +54,12 @@ class Authorization(models.Model):
     revoked_at = fields.Datetime(readonly=True)
     revocation_reason = fields.Text(readonly=True)
 
+    @api.depends("name", "relationship", "valid_until")
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = "%s (%s) · %s · #%s" % (
+                record.name, record.relationship, record.valid_until, record.id)
+
     def _guardian_valid(self):
         self.ensure_one()
         guardian = self.guardian_id
@@ -137,15 +143,23 @@ class Pickup(models.TransientModel):
     _description = "Verify Pickup"
 
     attendance_id = fields.Many2one("daycare.attendance", required=True)
-    child_id = fields.Many2one(related="attendance_id.child_id")
+    child_id = fields.Many2one(related="attendance_id.child_id", compute_sudo=False)
     available_ids = fields.Many2many("daycare.pickup.authorization", compute="_compute_available")
     authorization_id = fields.Many2one("daycare.pickup.authorization", required=True)
-    relationship = fields.Char(related="authorization_id.relationship")
-    phone = fields.Char(related="authorization_id.phone")
-    photo = fields.Image(related="authorization_id.photo", attachment=False)
-    evidence = fields.Char(related="authorization_id.evidence")
+    relationship = fields.Char(related="authorization_id.relationship", compute_sudo=False)
+    phone = fields.Char(related="authorization_id.phone", compute_sudo=False)
+    photo = fields.Image(related="authorization_id.photo", compute_sudo=False, attachment=False)
+    evidence = fields.Char(related="authorization_id.evidence", compute_sudo=False)
     method = fields.Selection(METHODS, required=True)
     verified = fields.Boolean(string="I checked this person's identity in person")
+
+    @api.constrains("attendance_id", "authorization_id")
+    def _check_sources(self):
+        for wizard in self:
+            wizard.attendance_id.check_access("read")
+            wizard.authorization_id.check_access("read")
+            if wizard.attendance_id.centre_id != wizard.authorization_id.centre_id:
+                raise ValidationError(_("Select an authorization from the same centre as the visit."))
 
     @api.depends("attendance_id")
     def _compute_available(self):
@@ -202,7 +216,7 @@ class Handover(models.Model):
 
     attendance_id = fields.Many2one("daycare.attendance", required=True, ondelete="restrict")
     authorization_id = fields.Many2one("daycare.pickup.authorization", required=True, ondelete="restrict")
-    child_id = fields.Many2one(related="attendance_id.child_id", store=True)
+    child_id = fields.Many2one(related="attendance_id.child_id", compute_sudo=False, store=True)
     centre_id = fields.Many2one(related="attendance_id.centre_id", store=True)
     company_id = fields.Many2one(related="attendance_id.company_id", store=True)
     person = fields.Char(required=True)

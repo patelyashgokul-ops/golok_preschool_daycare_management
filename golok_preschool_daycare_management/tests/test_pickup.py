@@ -141,6 +141,13 @@ class TestPickup(TransactionCase):
 
     def test_t68_verification(self):
         auth = self.approved()
+        form = Form(self.wizards.with_context(default_attendance_id=self.visit.id))
+        form.verified = True
+        with self.assertRaises(AssertionError):
+            form.save()
+        form.authorization_id = auth
+        with self.assertRaises(AssertionError):
+            form.save()
         for vals in ({"verified": False}, {"method": "photo"}):
             with self.assertRaises(ValidationError):
                 self.wizard(auth, **vals).action_handover()
@@ -154,6 +161,15 @@ class TestPickup(TransactionCase):
     def test_t69_scope(self):
         auth = self.approved()
         wizard = self.wizard(auth)
+        others, room, assignments = booking_fixture(self.env, "remote")
+        child = assignments[0].child_id
+        child.guardian_ids.with_user(others["manager"]).write({"may_authorize": True})
+        foreign = self.auth.with_user(others["reception"]).create(dict(
+            self.values, child_id=child.id, guardian_id=child.guardian_ids.id))
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            self.wizard(foreign)
+        with self.assertRaises(AccessError):
+            self.wizards.new({"authorization_id": foreign.id}).phone
         for role in ("caregiver", "accountant"):
             with self.assertRaises(AccessError):
                 auth.with_user(self.users[role]).read(["phone"])
