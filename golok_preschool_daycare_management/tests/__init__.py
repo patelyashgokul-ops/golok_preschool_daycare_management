@@ -9,3 +9,4 @@ from . import test_daily
 from . import test_pickup
 from . import test_billing
 from . import test_invoice
+from . import test_dashboard

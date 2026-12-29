@@ -135,13 +135,22 @@
             </pivot>
         </field>
     </record>
+    <record id="analysis_form" model="ir.ui.view">
+        <field name="name">daycare.billing.analysis.form</field>
+        <field name="model">daycare.billing.analysis</field>
+        <field name="arch" type="xml">
+            <form>
+                <group><field name="centre_id"/><field name="currency_id"/></group>
+                <footer><button type="object" name="action_open" string="Show Monthly Billing" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
     <record id="action_monthly" model="ir.actions.act_window">
         <field name="name">Monthly Billing</field>
-        <field name="res_model">daycare.charge</field>
-        <field name="view_mode">pivot,list</field>
-        <field name="view_id" ref="monthly_pivot"/>
-        <field name="domain">[('state','in',['reserved','billed'])]</field>
-        <field name="context">{'create': False}</field>
+        <field name="res_model">daycare.billing.analysis</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
     </record>
     <record id="daily_report_search" model="ir.ui.view">
         <field name="name">daycare.daily.daily_report_search</field>

@@ -126,3 +126,20 @@ class PickupReport(models.AbstractModel):
     _inherit = "report.golok_preschool_daycare_management.registration_pdf"
     _description = "Pickup Report"
     _target = "daycare.handover"
+
+class BillingAnalysis(models.TransientModel):
+    _name = "daycare.billing.analysis"
+    _description = "Monthly Billing Filters"
+
+    centre_id = fields.Many2one("daycare.centre", required=True)
+    currency_id = fields.Many2one("res.currency", required=True)
+
+    def action_open(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.env["daycare.invoice.source"]._require_finance(self.centre_id)
+        return {"type": "ir.actions.act_window", "name": _("Monthly Billing · %s", self.currency_id.name),
+                "res_model": "daycare.charge", "views": [
+                    (self.env.ref("golok_preschool_daycare_management.monthly_pivot").id, "pivot"), (False, "list")],
+                "domain": [("centre_id", "=", self.centre_id.id), ("currency_id", "=", self.currency_id.id),
+                           ("state", "in", ["reserved", "billed"])], "context": {"create": False}}
