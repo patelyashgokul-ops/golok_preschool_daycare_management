@@ -1,0 +1,23 @@
+{
+    "name": "Preschool & Daycare Management System",
+    "summary": "Manage preschool and daycare centres, calendars and care settings",
+    "version": "20.0.1.0.0",
+    "category": "Education",
+    "author": "Golok Technology",
+    "support": "patelyash.gokul@gmail.com",
+    "license": "LGPL-3",
+    "price": 99.0,
+    "currency": "USD",
+    "depends": ["base", "contacts", "mail", "hr", "account", "web"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.access.csv",
+        "data/sequences.xml",
+        "views/centre.xml",
+        "views/masters.xml",
+        "views/menus.xml",
+    ],
+    "demo": ["demo/masters.xml"],
+    "application": True,
+    "installable": True,
+}
