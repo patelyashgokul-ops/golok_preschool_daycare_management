@@ -120,8 +120,10 @@ class TestDaycareBooking(TransactionCase):
     def test_t36_direct_write(self):
         with self.assertRaises(AccessError):
             self.drafts.create(self.values(state="confirmed"))
-        b = self.drafts.with_context(default_state="confirmed").create(self.values())
+        b = self.drafts.with_context(default_state="confirmed", default_base_amount=999,
+                                     default_minutes=1).create(self.values())
         self.assertEqual(b.state, "draft")
+        self.assertEqual((b.minutes, b.base_amount), (480, 0))
         with self.assertRaises(AccessError):
             b.action_confirm()
         with self.assertRaises(AccessError):

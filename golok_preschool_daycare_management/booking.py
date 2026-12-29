@@ -138,6 +138,13 @@ class Booking(models.Model):
     def _onchange_child(self):
         self.assignment_id = self.room_id = False
 
+    @api.model
+    def default_get(self, field_names):
+        defaults = super().default_get(field_names)
+        return {key: value for key, value in defaults.items() if key in self._editable} | {
+            key: value for key, value in (("state", "draft"), ("name", "New")) if key in field_names
+        }
+
     @api.model_create_multi
     def create(self, vals_list):
         self.check_access("create")
@@ -258,7 +265,7 @@ class Child(models.Model):
     _inherit = "daycare.child"
 
     def write(self, vals):
-        if vals.get("active") is False or "age_group_id" in vals:
+        if not vals.get("active", True) or "age_group_id" in vals:
             self.check_access("write")
             serialize_rows(self)
             if self.env["daycare.booking"].sudo().search_count([
@@ -272,8 +279,16 @@ class Child(models.Model):
 class Assignment(models.Model):
     _inherit = "daycare.plan.assignment"
 
+    @api.depends("registration", "plan_id.name", "date_start", "date_end")
+    def _compute_display_name(self):
+        for assignment in self:
+            period = str(assignment.date_start or "")
+            if assignment.date_end:
+                period += " - " + str(assignment.date_end)
+            assignment.display_name = f"{assignment.registration} | {assignment.plan_id.name} | {period}"
+
     def write(self, vals):
-        if vals.get("active") is False or "date_end" in vals:
+        if not vals.get("active", True) or "date_end" in vals:
             self.check_access("write")
             serialize_rows(self)
             domain = [("assignment_id", "in", self.ids), ("state", "=", "confirmed"),
