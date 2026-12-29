@@ -1,0 +1,9 @@
+<odoo>
+    <menuitem id="menu_daycare" name="Preschool &amp; Daycare" sequence="46"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_daycare" sequence="90"/>
+    <menuitem id="menu_centre" name="Centres" parent="menu_configuration" action="action_centre" sequence="10"/>
+    <menuitem id="menu_holiday" name="Holidays" parent="menu_configuration" action="action_holiday" sequence="20"/>
+    <menuitem id="menu_age_group" name="Age Groups" parent="menu_configuration" action="action_age_group" sequence="30"/>
+    <menuitem id="menu_activity_type" name="Activity Types" parent="menu_configuration" action="action_activity_type" sequence="40"/>
+    <menuitem id="menu_meal_type" name="Meal Types" parent="menu_configuration" action="action_meal_type" sequence="50"/>
+</odoo>

@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+centre_company,Centres company,daycare.centre,,crud,"[('company_id', 'in', company_ids)]"
+centre_admin,Centres admin,daycare.centre,group_admin,cru,
+centre_manager,Centres manager,daycare.centre,group_manager,r,"[('user_ids', 'in', [user.id])]"
+centre_reception,Centres reception,daycare.centre,group_reception,r,"[('user_ids', 'in', [user.id])]"
+centre_caregiver,Centres caregiver,daycare.centre,group_caregiver,r,"[('user_ids', 'in', [user.id])]"
+centre_accountant,Centres accountant,daycare.centre,group_accountant,r,"[('user_ids', 'in', [user.id])]"
+holiday_company,Holidays company,daycare.holiday,,crud,"[('company_id', 'in', company_ids)]"
+holiday_admin,Holidays admin,daycare.holiday,group_admin,cru,
+holiday_manager,Holidays manager,daycare.holiday,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+holiday_reception,Holidays reception,daycare.holiday,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+holiday_caregiver,Holidays caregiver,daycare.holiday,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id])]"
+age_group_company,Age Groups company,daycare.age.group,,crud,"[('company_id', 'in', company_ids)]"
+age_group_admin,Age Groups admin,daycare.age.group,group_admin,cru,
+age_group_manager,Age Groups manager,daycare.age.group,group_manager,r,"[('centre_id.user_ids', 'in', [user.id])]"
+age_group_reception,Age Groups reception,daycare.age.group,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+age_group_caregiver,Age Groups caregiver,daycare.age.group,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id])]"
+activity_type_company,Activity Types company,daycare.activity.type,,crud,"[('company_id', 'in', company_ids)]"
+activity_type_admin,Activity Types admin,daycare.activity.type,group_admin,cru,
+activity_type_manager,Activity Types manager,daycare.activity.type,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+activity_type_reception,Activity Types reception,daycare.activity.type,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+activity_type_caregiver,Activity Types caregiver,daycare.activity.type,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id])]"
+meal_type_company,Meal Types company,daycare.meal.type,,crud,"[('company_id', 'in', company_ids)]"
+meal_type_admin,Meal Types admin,daycare.meal.type,group_admin,cru,
+meal_type_manager,Meal Types manager,daycare.meal.type,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+meal_type_reception,Meal Types reception,daycare.meal.type,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+meal_type_caregiver,Meal Types caregiver,daycare.meal.type,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id])]"

@@ -1,0 +1,16 @@
+<odoo noupdate="1">
+    <record id="sequence_child" model="ir.sequence">
+        <field name="name">Daycare Registration</field>
+        <field name="code">daycare.child</field>
+        <field name="prefix">CH/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_booking" model="ir.sequence">
+        <field name="name">Daycare Booking</field>
+        <field name="code">daycare.booking</field>
+        <field name="prefix">BK/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

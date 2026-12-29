@@ -1,0 +1,27 @@
+<odoo noupdate="1">
+    <record id="centre_little_stars" model="daycare.centre">
+        <field name="name">Little Stars</field>
+        <field name="code">LST</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="tz">Asia/Kolkata</field>
+    </record>
+    <record id="age_preschool" model="daycare.age.group">
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="name">Preschool</field>
+        <field name="min_months">36</field>
+        <field name="max_months">60</field>
+    </record>
+    <record id="activity_story" model="daycare.activity.type">
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="name">Story Time</field>
+    </record>
+    <record id="meal_lunch" model="daycare.meal.type">
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="name">Lunch</field>
+    </record>
+    <record id="holiday_new_year" model="daycare.holiday">
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="name">New Year's Day</field>
+        <field name="date">2027-01-01</field>
+    </record>
+</odoo>
