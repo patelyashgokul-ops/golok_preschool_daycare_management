@@ -198,6 +198,7 @@ class Daily(models.Model):
                     if not prior.current or not (vals.get("reason") or "").strip():
                         raise ValidationError(_("Correct the latest entry and give a reason."))
                     super(Daily, prior.sudo()).write({"current": False})
+                    prior.flush_recordset(["current"])
                 row = super().create([dict(vals, previous_id=prior.id, current=True, care_date=False)])
                 if prior and (prior.child_id != row.child_id or prior.kind != row.kind):
                     raise ValidationError(_("Keep the original child and event type."))

@@ -24,6 +24,7 @@ class TestDaily(TransactionCase):
         cls.users, cls.room, assignments = booking_fixture(cls.env, "daily")
         cls.carer = cls.users["caregiver"]
         cls.manager = cls.users["manager"]
+        cls.carer.sudo().write({"name": "Demo Caregiver"})
         cls.child = assignments[0].child_id
         cls.other = assignments[1].child_id
         cls.child.write({"caregiver_ids": [Command.link(cls.carer.id)]})
@@ -149,7 +150,7 @@ class TestDaily(TransactionCase):
             with self.assertRaises(AccessError):
                 self.env["ir.actions.report"].with_user(user)._render_qweb_html(REPORT, row.ids)
         with self.assertRaises(AccessError):
-            row.export_data(["notes"])
+            row.sudo().export_data(["notes"])
         with self.assertRaises(ValidationError), self.env.cr.savepoint():
             self.env["ir.attachment"].create({"name": "summary.pdf", "res_model": row._name, "res_id": row.id,
                                                "public": True, "raw": b"example"})

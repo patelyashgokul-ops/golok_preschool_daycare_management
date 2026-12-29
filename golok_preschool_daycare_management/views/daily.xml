@@ -129,7 +129,7 @@
                 <p>Centre time · <span t-out="child.centre_id.tz"/></p>
                 <div t-foreach="docs" t-as="row" style="page-break-inside: avoid; border-top: 1px solid #b8cccf; padding: 14px 0;">
                     <strong style="color: #18776c;" t-out="clock(row.occurred_at)"/>
-                    <strong t-if="row.nap_end"> – <span t-out="clock(row.nap_end)"/> (<span t-out="row.minutes"/> minutes)</strong>
+                    <strong t-if="row.nap_end"> – <span t-out="clock(row.nap_end)"/> (<span t-out="'%s minutes' % row.minutes"/>)</strong>
                     · <strong t-out="kinds[row.kind]"/> · <span t-out="row.room_id.name"/>
                     <div t-if="row.meal_id"><span t-out="row.meal_id.meal_type_id.name"/> · <span t-out="row.meal_id.menu"/> · <span t-out="statuses[row.consumption]"/></div>
                     <div t-if="row.activity_id" t-out="row.activity_id.name"/>
