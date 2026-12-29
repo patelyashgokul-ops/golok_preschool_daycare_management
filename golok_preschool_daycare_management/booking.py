@@ -46,6 +46,7 @@ class Room(models.Model):
     caregiver_id = fields.Many2one("res.users", required=True, ondelete="restrict",
                                    check_company=True, string="Assigned Caregiver")
     reserved_now = fields.Integer(compute="_compute_load", string="Reserved Now")
+    present_now = fields.Integer(compute="_compute_load", string="In Care")
     conflict = fields.Boolean(compute="_compute_load", string="Capacity Conflict")
 
     _unique_code = models.Constraint("UNIQUE(centre_id, code)", "Room code must be unique per centre.")
@@ -88,6 +89,7 @@ class Room(models.Model):
         for room in self:
             stays = self.env["daycare.booking"]._room_intervals(room, now, datetime.max) if room.id else []
             room.reserved_now = sum(start <= now < end for start, end in stays)
+            room.present_now = len(self.env["daycare.booking"]._open_presence(room=room)) if room.id else 0
             room.conflict = peak_occupancy(stays) > room.capacity
 
 
@@ -210,14 +212,21 @@ class Booking(models.Model):
 
     @api.model
     def _open_presence(self, room=None, child=None):
-        """Attendance will supply open arrivals as (booking id, UTC arrival, planned end)."""
-        return []
+        """Return occupancy only. Include overdue stays even outside the caller's role."""
+        domain = [("departure", "=", False)]
+        if room:
+            domain.append(("room_id", "=", room.id))
+        if child:
+            domain.append(("child_id", "=", child.id))
+        return [(visit.booking_id.id, visit.arrival, visit.booking_id.approved_end)
+                for visit in self.env["daycare.attendance"].sudo().search(domain)]
 
     @api.model
     def _intervals(self, domain, start, end, presence, exclude_ids=(), *, by_room=False):
         # Aggregate across the whole resource even when the caller has narrower read rights.
         rows = self.sudo().search(domain + [
             ("state", "=", "confirmed"), ("id", "not in", list(exclude_ids)),
+            ("attendance_state", "!=", "completed"),
             ("start_at", "<", end), ("end_at", ">", start),
         ])
         spans = {b.id: ((b.room_since or b.start_at) if by_room else b.start_at, b.end_at) for b in rows}
@@ -248,13 +257,13 @@ class Booking(models.Model):
         for records in (self, self.child_id, self.assignment_id, rooms):
             serialize_rows(records)
 
-    def _check_availability(self):
+    def _check_availability(self, *, from_time=None, until=None):
         self.ensure_one()
-        start, end = self.start_at, self.end_at
+        start, end = from_time or self.start_at, until or self.approved_end
         if self._intervals([("child_id", "=", self.child_id.id)], start, end,
                            self._open_presence(child=self.child_id), self.ids):
             raise ValidationError(_("This child already has care during the requested time."))
-        stays = self._room_intervals(self.room_id, self.room_since or start, end, self.ids)
+        stays = self._room_intervals(self.room_id, max(self.room_since or start, start), end, self.ids)
         if peak_occupancy(stays) >= self.room_id.capacity:
             raise ValidationError(_("This room is at capacity during the requested time."))
 
@@ -275,8 +284,7 @@ class Booking(models.Model):
         return True
 
     def _change_blocked(self):
-        """Extend with closed attendance and billing locks when those records exist."""
-        return self.state != "confirmed"
+        return self.state != "confirmed" or self.attendance_state == "completed"
 
     def _apply_change(self, operation, reason, destination=None, start=None, end=None):
         self.ensure_one()
@@ -309,12 +317,12 @@ class Booking(models.Model):
                     raise ValidationError(_("Only an unattended booking past its end can be marked no-show."))
                 vals = {"state": "no_show"}
             elif operation == "transfer":
-                if now >= self.end_at:
+                if now >= self.approved_end and not present:
                     raise ValidationError(_("The reservation has ended."))
-                since = self.room_since or self.start_at
+                since = self.room_since or self.arrival or self.start_at
                 if now > since:
                     previous.update(segment_start=since, segment_end=now)
-                vals = {"room_id": destination.id, "room_since": now if now >= self.start_at else False}
+                vals = {"room_id": destination.id, "room_since": now if present or now >= self.start_at else False}
             elif operation in ("cancel", "reschedule"):
                 if now >= self.start_at or present or self.room_since:
                     raise ValidationError(_("Only future, unattended bookings may be cancelled or rescheduled."))
@@ -329,7 +337,13 @@ class Booking(models.Model):
             super().write(vals)
             if operation in ("reschedule", "transfer"):
                 self._check_schedule()
-                self._check_availability()
+                if present:
+                    self._check_availability(from_time=now, until=(
+                        self.approved_end if now < self.approved_end else datetime.max))
+                else:
+                    self._check_availability()
+                (self.room_id | self.env["daycare.room"].browse(previous["old_room_id"])).invalidate_recordset(
+                    ["reserved_now", "present_now", "conflict"])
             previous.update(new_room_id=self.room_id.id, new_start=self.start_at,
                             new_end=self.end_at, new_amount=self.base_amount)
             self.env["daycare.booking.history"].sudo().with_context({}).create(previous)
@@ -348,8 +362,13 @@ class Child(models.Model):
         if not vals.get("active", True) or "age_group_id" in vals:
             self.check_access("write")
             serialize_rows(self)
+            if self.env["daycare.attendance"].sudo().search_count([
+                ("child_id", "in", self.ids), ("departure", "=", False),
+            ], limit=1):
+                raise ValidationError(_("This child is still in care. Complete verified handover first."))
             if self.env["daycare.booking"].sudo().search_count([
                 ("child_id", "in", self.ids), ("state", "=", "confirmed"),
+                ("attendance_state", "!=", "completed"),
                 ("end_at", ">", fields.Datetime.now()),
             ], limit=1):
                 raise ValidationError(_("Resolve current and future bookings before archiving or changing age group."))
