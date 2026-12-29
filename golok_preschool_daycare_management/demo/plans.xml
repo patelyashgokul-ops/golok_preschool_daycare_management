@@ -1,0 +1,52 @@
+<odoo noupdate="1">
+    <record id="product_care" model="product.product">
+        <field name="name">Daycare Service</field>
+        <field name="type">service</field>
+        <field name="purchase_ok" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="plan_hourly" model="daycare.plan">
+        <field name="name">Hourly</field>
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="kind">hourly</field>
+        <field name="duration">1</field>
+        <field name="currency_id" ref="base.INR"/>
+        <field name="product_id" ref="product_care"/>
+        <field name="rate">200</field>
+        <field name="extra_rate">150</field>
+        <field name="date_start">2026-01-01</field>
+    </record>
+    <record id="plan_half_day" model="daycare.plan">
+        <field name="name">Half Day</field>
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="kind">half_day</field>
+        <field name="duration">4</field>
+        <field name="currency_id" ref="base.INR"/>
+        <field name="product_id" ref="product_care"/>
+        <field name="rate">350</field>
+        <field name="extra_rate">150</field>
+        <field name="date_start">2026-01-01</field>
+    </record>
+    <record id="plan_full_day" model="daycare.plan">
+        <field name="name">Full Day</field>
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="kind">full_day</field>
+        <field name="duration">8</field>
+        <field name="currency_id" ref="base.INR"/>
+        <field name="product_id" ref="product_care"/>
+        <field name="rate">600</field>
+        <field name="extra_rate">150</field>
+        <field name="date_start">2026-01-01</field>
+    </record>
+    <record id="plan_monthly" model="daycare.plan">
+        <field name="name">Monthly Full Day</field>
+        <field name="centre_id" ref="centre_little_stars"/>
+        <field name="kind">monthly</field>
+        <field name="duration">8</field>
+        <field name="currency_id" ref="base.INR"/>
+        <field name="product_id" ref="product_care"/>
+        <field name="rate">8000</field>
+        <field name="extra_rate">150</field>
+        <field name="date_start">2026-01-01</field>
+    </record>
+</odoo>

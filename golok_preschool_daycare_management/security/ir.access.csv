@@ -49,3 +49,13 @@ health_caregiver,health caregiver,daycare.health,group_caregiver,r,"[('centre_id
 child_history_company,child.history company,daycare.child.history,,crud,"[('company_id', 'in', company_ids)]"
 child_history_admin,child.history admin,daycare.child.history,group_admin,r,
 child_history_manager,child.history manager,daycare.child.history,group_manager,r,"[('centre_id.user_ids', 'in', [user.id])]"
+plan_company,Plan company,daycare.plan,,crud,"[('company_id', 'in', company_ids)]"
+plan_admin,Plan admin,daycare.plan,group_admin,cru,
+plan_manager,Plan manager,daycare.plan,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+plan_reception,Plan reception,daycare.plan,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+plan_accountant,Plan accountant,daycare.plan,group_accountant,r,"[('centre_id.user_ids', 'in', [user.id])]"
+assignment_company,Assignment company,daycare.plan.assignment,,crud,"[('company_id', 'in', company_ids)]"
+assignment_admin,Assignment admin,daycare.plan.assignment,group_admin,cru,
+assignment_manager,Assignment manager,daycare.plan.assignment,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+assignment_reception,Assignment reception,daycare.plan.assignment,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+assignment_accountant,Assignment accountant,daycare.plan.assignment,group_accountant,r,"[('centre_id.user_ids', 'in', [user.id])]"

@@ -1,0 +1,136 @@
+<odoo>
+    <record id="view_plan_list" model="ir.ui.view">
+        <field name="name">daycare.plan.list</field>
+        <field name="model">daycare.plan</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name"/>
+                <field name="centre_id"/>
+                <field name="kind"/>
+                <field name="duration" widget="float_time"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="rate"/>
+                <field name="extra_rate"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_plan_form" model="ir.ui.view">
+        <field name="name">daycare.plan.form</field>
+        <field name="model">daycare.plan</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Care Plan"/>
+                        <h1><field name="name" placeholder="Plan name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Coverage">
+                            <field name="centre_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="company_id"/>
+                            <field name="kind"/>
+                            <field name="duration" widget="float_time" readonly="kind == 'hourly'"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="product_id" domain="[('type','=','service'), ('sale_ok','=',True), ('company_id','in',[False,company_id])]" options="{'no_create': True}"/>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                            <field name="rate"/>
+                            <field name="extra_rate"/>
+                            <field name="rounding"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="kind != 'monthly'">
+                        The base rate covers a calendar month. Daily bookings add no base charge.
+                    </div>
+                    <group string="Centre Calendar">
+                        <field name="working_days"/>
+                        <field name="tz"/>
+                        <field name="opening_hour" widget="float_time"/>
+                        <field name="closing_hour" widget="float_time"/>
+                    </group>
+                    <p>Centre holidays apply. Changes to pricing affect new assignments only.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Care Plans</field>
+        <field name="res_model">daycare.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_assignment_list" model="ir.ui.view">
+        <field name="name">daycare.plan.assignment.list</field>
+        <field name="model">daycare.plan.assignment</field>
+        <field name="arch" type="xml">
+            <list delete="0" export_xlsx="0">
+                <field name="registration"/>
+                <field name="child_id"/>
+                <field name="centre_id"/>
+                <field name="plan_id"/>
+                <field name="billing_partner_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="rate"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_assignment_form" model="ir.ui.view">
+        <field name="name">daycare.plan.assignment.form</field>
+        <field name="model">daycare.plan.assignment</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="registration" string="Child Registration"/>
+                        <h1><field name="registration"/></h1>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="id">
+                        Saving confirms the agreed terms. To change plans later, end this assignment and start another.
+                    </div>
+                    <group>
+                        <group string="Enrolment">
+                            <field name="child_id" domain="[('state','=','active')]" readonly="id" options="{'no_create': True}"/>
+                            <field name="centre_id" required="0"/>
+                            <field name="company_id" required="0"/>
+                            <field name="billing_partner_id" readonly="1" required="0" options="{'no_open': True}"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="plan_id" domain="[('centre_id','=',centre_id)]" readonly="id" options="{'no_create': True}"/>
+                            <field name="date_start" readonly="id"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group string="Agreed Terms" invisible="not plan_id">
+                        <group>
+                            <field name="kind" required="0"/>
+                            <field name="duration" widget="float_time" required="0"/>
+                            <field name="rounding" required="0"/>
+                        </group>
+                        <group>
+                            <field name="product_id" required="0"/>
+                            <field name="currency_id" required="0"/>
+                            <field name="rate" required="0"/>
+                            <field name="extra_rate" required="0"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_assignment" model="ir.actions.act_window">
+        <field name="name">Care Plan Assignments</field>
+        <field name="res_model">daycare.plan.assignment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
