@@ -17,6 +17,7 @@
         "views/masters.xml",
         "views/child.xml",
         "views/plan.xml",
+        "views/changes.xml",
         "views/booking.xml",
         "views/menus.xml",
     ],

@@ -1,0 +1,71 @@
+<odoo>
+    <record id="view_booking_change_form" model="ir.ui.view">
+        <field name="name">daycare.booking.change.form</field>
+        <field name="model">daycare.booking.change</field>
+        <field name="arch" type="xml">
+            <form string="Change Booking">
+                <group>
+                    <field name="booking_id" force_save="1"/>
+                    <field name="centre_id" invisible="1"/>
+                    <field name="operation"/>
+                    <field name="room_id" domain="[('centre_id','=',centre_id)]" options="{'no_create': True}"
+                           invisible="operation != 'transfer'" required="operation == 'transfer'"/>
+                    <field name="start_at" invisible="operation != 'reschedule'" required="operation == 'reschedule'"/>
+                    <field name="end_at" invisible="operation != 'reschedule'" required="operation == 'reschedule'"/>
+                    <field name="reason" placeholder="Explain why the booking is changing."/>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="operation != 'transfer'">
+                    An ongoing stay moves from the current time. A future stay moves for the entire booking.
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply Change" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_booking_change" model="ir.actions.act_window">
+        <field name="name">Change Booking</field>
+        <field name="res_model">daycare.booking.change</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_generate_form" model="ir.ui.view">
+        <field name="name">daycare.booking.generate.form</field>
+        <field name="model">daycare.booking.generate</field>
+        <field name="arch" type="xml">
+            <form string="Generate Monthly Bookings">
+                <group>
+                    <group string="Child and Room">
+                        <field name="child_id" domain="[('state','=','active')]" options="{'no_create': True}"/>
+                        <field name="centre_id"/>
+                        <field name="assignment_id" domain="[('child_id','=',child_id),('kind','=','monthly')]" options="{'no_create': True}"/>
+                        <field name="plan_id"/>
+                        <field name="room_id" domain="[('centre_id','=',centre_id)]" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Local Schedule">
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="tz"/>
+                        <field name="start_hour" widget="float_time"/>
+                        <field name="end_hour" widget="float_time"/>
+                    </group>
+                </group>
+                <p>Each available working day will be confirmed. Holidays and existing bookings are skipped. Conflicts are listed by date.</p>
+                <group invisible="not summary" string="Results">
+                    <field name="summary" nolabel="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate Bookings" class="btn-primary"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_generate" model="ir.actions.act_window">
+        <field name="name">Generate Monthly Bookings</field>
+        <field name="res_model">daycare.booking.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

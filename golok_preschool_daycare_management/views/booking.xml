@@ -104,7 +104,11 @@
                     <button name="action_confirm" type="object" string="Confirm Booking" class="btn-primary"
                             groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager"
                             invisible="state != 'draft'"/>
-                    <field name="state" widget="statusbar"/>
+                    <button name="%(action_booking_change)d" type="action" string="Change Booking"
+                            groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager"
+                            context="{'default_booking_id': id, 'default_start_at': start_at, 'default_end_at': end_at}"
+                            invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -130,6 +134,29 @@
                     <group string="Confirmation" invisible="state == 'draft'">
                         <field name="confirmed_by"/>
                         <field name="confirmed_at"/>
+                        <field name="generated_date" invisible="not generated_date"/>
+                        <field name="room_since" invisible="not room_since"/>
+                    </group>
+                    <group string="Change History" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager" invisible="state == 'draft'">
+                        <field name="change_ids" nolabel="1" colspan="2">
+                            <list create="0" delete="0" edit="0" export_xlsx="0">
+                                <field name="create_date"/>
+                                <field name="actor_id"/>
+                                <field name="operation"/>
+                                <field name="reason"/>
+                                <field name="old_room_id"/>
+                                <field name="new_room_id"/>
+                                <field name="old_start"/>
+                                <field name="old_end"/>
+                                <field name="new_start"/>
+                                <field name="new_end"/>
+                                <field name="currency_id" column_invisible="True"/>
+                                <field name="old_amount" optional="hide"/>
+                                <field name="new_amount" optional="hide"/>
+                                <field name="rate" optional="hide"/>
+                                <field name="extra_rate" optional="hide"/>
+                            </list>
+                        </field>
                     </group>
                 </sheet>
             </form>
@@ -146,6 +173,8 @@
                 <field name="care_date"/>
                 <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
                 <filter name="confirmed" string="Confirmed" domain="[('state','=','confirmed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <filter name="no_show" string="No-show" domain="[('state','=','no_show')]"/>
                 <group>
                     <filter name="room" string="Room" context="{'group_by':'room_id'}"/>
                     <filter name="day" string="Centre Date" context="{'group_by':'care_date:day'}"/>
@@ -153,9 +182,22 @@
             </search>
         </field>
     </record>
+    <record id="view_booking_calendar" model="ir.ui.view">
+        <field name="name">daycare.booking.calendar</field>
+        <field name="model">daycare.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Booking Calendar" date_start="start_at" date_stop="end_at"
+                      scales="day,week,month" mode="week" color="room_id" edit="0" delete="0" quick_create="0">
+                <field name="child_id"/>
+                <field name="room_id"/>
+                <field name="state"/>
+                <field name="care_date"/>
+            </calendar>
+        </field>
+    </record>
     <record id="action_booking" model="ir.actions.act_window">
         <field name="name">Bookings</field>
         <field name="res_model">daycare.booking</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,calendar,form</field>
     </record>
 </odoo>

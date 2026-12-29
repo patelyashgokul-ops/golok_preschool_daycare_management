@@ -68,3 +68,12 @@ booking_company,Booking company,daycare.booking,,crud,"[('company_id', 'in', com
 booking_admin,Booking admin,daycare.booking,group_admin,cru,
 booking_manager,Booking manager,daycare.booking,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
 booking_reception,Booking reception,daycare.booking,group_reception,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+booking_history_company,Booking history company,daycare.booking.history,,crud,"[('booking_id.company_id','in',company_ids)]"
+booking_history_admin,Booking history admin,daycare.booking.history,group_admin,r,
+booking_history_manager,Booking history manager,daycare.booking.history,group_manager,r,"[('booking_id.centre_id.user_ids','in',[user.id])]"
+booking_change_company,Change booking company,daycare.booking.change,,crud,"[('booking_id.company_id','in',company_ids)]"
+booking_change_admin,Change booking admin,daycare.booking.change,group_admin,crud,
+booking_change_manager,Change booking manager,daycare.booking.change,group_manager,crud,"[('booking_id.centre_id.user_ids','in',[user.id])]"
+booking_generate_company,Generate bookings company,daycare.booking.generate,,crud,"[('child_id.company_id','in',company_ids)]"
+booking_generate_admin,Generate bookings admin,daycare.booking.generate,group_admin,crud,
+booking_generate_manager,Generate bookings manager,daycare.booking.generate,group_manager,crud,"[('child_id.centre_id.user_ids','in',[user.id])]"

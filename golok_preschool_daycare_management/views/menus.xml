@@ -7,6 +7,8 @@
     <menuitem id="menu_schedule" name="Schedule" parent="menu_daycare" sequence="15"/>
     <menuitem id="menu_booking" name="Bookings" parent="menu_schedule" action="action_booking" sequence="10"/>
     <menuitem id="menu_room" name="Rooms" parent="menu_schedule" action="action_room" sequence="20"/>
+    <menuitem id="menu_generate" name="Generate Monthly Bookings" parent="menu_schedule" action="action_generate"
+              groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager" sequence="30"/>
     <menuitem id="menu_care" name="Care Instructions" parent="menu_daycare" sequence="20"/>
     <menuitem id="menu_allergy" name="Allergies" parent="menu_care" action="action_allergy" sequence="10"/>
     <menuitem id="menu_dietary" name="Dietary Requirements" parent="menu_care" action="action_dietary" sequence="20"/>

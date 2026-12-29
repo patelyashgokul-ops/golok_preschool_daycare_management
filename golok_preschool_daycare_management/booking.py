@@ -5,7 +5,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tools import SQL
 
-from .child import FRONT, PREFIX
+from .child import FRONT, MANAGEMENT, PREFIX
 
 
 def peak_occupancy(intervals):
@@ -98,7 +98,8 @@ class Booking(models.Model):
     _order = "start_at desc, id desc"
 
     name = fields.Char(required=True, default="New", readonly=True, copy=False)
-    state = fields.Selection([("draft", "Draft"), ("confirmed", "Confirmed")],
+    state = fields.Selection([("draft", "Draft"), ("confirmed", "Confirmed"),
+                              ("cancelled", "Cancelled"), ("no_show", "No-show")],
                              default="draft", required=True, readonly=True, index=True, copy=False)
     child_id = fields.Many2one("daycare.child", required=True, ondelete="restrict", index=True)
     centre_id = fields.Many2one(related="child_id.centre_id", store=True, index=True)
@@ -116,6 +117,10 @@ class Booking(models.Model):
     base_amount = fields.Monetary(compute="_compute_base", store=True, groups=FRONT, string="Booking Base")
     confirmed_by = fields.Many2one("res.users", readonly=True, copy=False)
     confirmed_at = fields.Datetime(readonly=True, copy=False)
+    room_since = fields.Datetime(readonly=True, copy=False)
+    generated_date = fields.Date(readonly=True, copy=False)
+    change_ids = fields.One2many("daycare.booking.history", "booking_id", readonly=True, groups=MANAGEMENT)
+    _daily_source = models.Constraint("UNIQUE(child_id, generated_date)", "This day was already generated.")
 
     _unique_name = models.Constraint("UNIQUE(name)", "Booking numbers must be unique.")
     _editable = frozenset({"child_id", "assignment_id", "room_id", "start_at", "end_at"})
@@ -209,29 +214,38 @@ class Booking(models.Model):
         return []
 
     @api.model
-    def _intervals(self, domain, start, end, presence, exclude_ids=()):
+    def _intervals(self, domain, start, end, presence, exclude_ids=(), *, by_room=False):
         # Aggregate across the whole resource even when the caller has narrower read rights.
         rows = self.sudo().search(domain + [
             ("state", "=", "confirmed"), ("id", "not in", list(exclude_ids)),
             ("start_at", "<", end), ("end_at", ">", start),
         ])
-        spans = {b.id: (b.start_at, b.end_at) for b in rows}
+        spans = {b.id: ((b.room_since or b.start_at) if by_room else b.start_at, b.end_at) for b in rows}
         now = fields.Datetime.now()
         for key, arrived, planned_end in presence:
             if key in exclude_ids:
                 continue
             original = spans.get(key, (arrived, planned_end))
-            spans[key] = (min(original[0], arrived), datetime.max if planned_end <= now else max(original[1], planned_end))
-        return [(max(left, start), min(right, end)) for left, right in spans.values() if left < end and right > start]
+            since = self.sudo().browse(key).room_since if by_room else False
+            spans[key] = (since or min(original[0], arrived),
+                          datetime.max if planned_end <= now else max(original[1], planned_end))
+        return [(max(left, start), min(right, end)) for left, right in spans.values()
+                if left < right and left < end and right > start]
 
     @api.model
     def _room_intervals(self, room, start, end, exclude_ids=()):
-        return self._intervals([("room_id", "=", room.id)], start, end,
-                               self._open_presence(room=room), exclude_ids)
+        stays = self._intervals([("room_id", "=", room.id)], start, end,
+                                self._open_presence(room=room), exclude_ids, by_room=True)
+        past = self.env["daycare.booking.history"].sudo().search([
+            ("old_room_id", "=", room.id), ("booking_id", "not in", list(exclude_ids)),
+            ("segment_end", ">", start), ("segment_start", "<", end),
+        ])
+        return stays + [(max(start, h.segment_start), min(end, h.segment_end)) for h in past]
 
-    def _lock_reservations(self):
+    def _lock_reservations(self, destination=None):
         # Always acquire rows by resource type, then ascending ID.
-        for records in (self, self.child_id, self.assignment_id, self.room_id):
+        rooms = self.room_id | destination if destination else self.room_id
+        for records in (self, self.child_id, self.assignment_id, rooms):
             serialize_rows(records)
 
     def _check_availability(self):
@@ -240,7 +254,7 @@ class Booking(models.Model):
         if self._intervals([("child_id", "=", self.child_id.id)], start, end,
                            self._open_presence(child=self.child_id), self.ids):
             raise ValidationError(_("This child already has care during the requested time."))
-        stays = self._room_intervals(self.room_id, start, end, self.ids)
+        stays = self._room_intervals(self.room_id, self.room_since or start, end, self.ids)
         if peak_occupancy(stays) >= self.room_id.capacity:
             raise ValidationError(_("This room is at capacity during the requested time."))
 
@@ -259,6 +273,72 @@ class Booking(models.Model):
                     "state": "confirmed", "confirmed_by": self.env.uid, "confirmed_at": fields.Datetime.now(),
                 })
         return True
+
+    def _change_blocked(self):
+        """Extend with closed attendance and billing locks when those records exist."""
+        return self.state != "confirmed"
+
+    def _apply_change(self, operation, reason, destination=None, start=None, end=None):
+        self.ensure_one()
+        self.check_access("write")
+        if not self._is_manager():
+            raise AccessError(_("Only management may change a confirmed booking."))
+        if not reason or not reason.strip():
+            raise ValidationError(_("Enter a reason for this change."))
+        if operation == "transfer":
+            if not destination or destination == self.room_id:
+                raise ValidationError(_("Choose a different room."))
+            destination.check_access("read")
+        else:
+            destination = None
+        with self.env.cr.savepoint():
+            self._lock_reservations(destination)
+            if self._change_blocked():
+                raise ValidationError(_("This booking can no longer be changed."))
+            now = fields.Datetime.now()
+            present = any(key == self.id for key, *_ in self._open_presence(child=self.child_id))
+            previous = {
+                "booking_id": self.id, "actor_id": self.env.uid, "reason": reason.strip(),
+                "operation": operation, "old_room_id": self.room_id.id, "old_start": self.start_at,
+                "old_end": self.end_at, "old_amount": self.base_amount,
+                "assignment_id": self.assignment_id.id, "currency_id": self.currency_id.id,
+                "rate": self.assignment_id.rate, "extra_rate": self.assignment_id.extra_rate,
+            }
+            if operation == "no_show":
+                if now <= self.end_at or present or self.room_since:
+                    raise ValidationError(_("Only an unattended booking past its end can be marked no-show."))
+                vals = {"state": "no_show"}
+            elif operation == "transfer":
+                if now >= self.end_at:
+                    raise ValidationError(_("The reservation has ended."))
+                since = self.room_since or self.start_at
+                if now > since:
+                    previous.update(segment_start=since, segment_end=now)
+                vals = {"room_id": destination.id, "room_since": now if now >= self.start_at else False}
+            elif operation in ("cancel", "reschedule"):
+                if now >= self.start_at or present or self.room_since:
+                    raise ValidationError(_("Only future, unattended bookings may be cancelled or rescheduled."))
+                if operation == "cancel":
+                    vals = {"state": "cancelled"}
+                else:
+                    if not start or not end or start <= now or (start, end) == (self.start_at, self.end_at):
+                        raise ValidationError(_("Choose a different future schedule."))
+                    vals = {"start_at": start, "end_at": end}
+            else:
+                raise ValidationError(_("Unknown booking change."))
+            super().write(vals)
+            if operation in ("reschedule", "transfer"):
+                self._check_schedule()
+                self._check_availability()
+            previous.update(new_room_id=self.room_id.id, new_start=self.start_at,
+                            new_end=self.end_at, new_amount=self.base_amount)
+            self.env["daycare.booking.history"].sudo().with_context({}).create(previous)
+
+    def _mark_generated(self, day):
+        self.ensure_one()
+        if self.state != "confirmed" or self.care_date != day or self.generated_date:
+            raise ValidationError(_("Invalid generated booking date."))
+        super().write({"generated_date": day})
 
 
 class Child(models.Model):
