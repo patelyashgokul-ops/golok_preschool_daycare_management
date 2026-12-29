@@ -8,6 +8,9 @@
     <menuitem id="menu_today" name="Today's Attendance" parent="menu_schedule" action="action_attendance" sequence="5"/>
     <menuitem id="menu_booking" name="Bookings" parent="menu_schedule" action="action_booking" sequence="10"/>
     <menuitem id="menu_room" name="Rooms" parent="menu_schedule" action="action_room" sequence="20"/>
+    <menuitem id="menu_extra" name="Extra Care Requests" parent="menu_schedule" action="action_extra" sequence="25"/>
+    <menuitem id="menu_billing" name="Billing" parent="menu_daycare" sequence="40"/>
+    <menuitem id="menu_charge" name="Charges" parent="menu_billing" action="action_charge" sequence="10"/>
     <menuitem id="menu_generate" name="Generate Monthly Bookings" parent="menu_schedule" action="action_generate"
               groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager" sequence="30"/>
     <menuitem id="menu_care" name="Care Instructions" parent="menu_daycare" sequence="20"/>

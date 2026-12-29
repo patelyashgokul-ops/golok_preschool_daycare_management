@@ -320,7 +320,7 @@ class Booking(models.Model):
                 "rate": self.assignment_id.rate, "extra_rate": self.assignment_id.extra_rate,
             }
             if operation == "no_show":
-                if now <= self.end_at or present or self.room_since:
+                if now <= self.approved_end or present or self.room_since:
                     raise ValidationError(_("Only an unattended booking past its end can be marked no-show."))
                 vals = {"state": "no_show"}
             elif operation == "transfer":
@@ -341,6 +341,8 @@ class Booking(models.Model):
                     vals = {"start_at": start, "end_at": end}
             else:
                 raise ValidationError(_("Unknown booking change."))
+            if operation != "transfer":
+                self._retire_extras()
             super().write(vals)
             if operation in ("reschedule", "transfer"):
                 self._check_schedule()

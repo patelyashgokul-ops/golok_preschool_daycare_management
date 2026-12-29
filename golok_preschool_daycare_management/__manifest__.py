@@ -18,6 +18,7 @@
         "views/child.xml",
         "views/plan.xml",
         "views/changes.xml",
+        "views/extra.xml",
         "views/booking.xml",
         "views/attendance.xml",
         "views/menus.xml",

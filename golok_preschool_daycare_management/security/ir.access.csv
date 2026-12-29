@@ -81,3 +81,11 @@ attendance_company,Attendance company,daycare.attendance,,crud,"[('company_id', 
 attendance_admin,Attendance admin,daycare.attendance,group_admin,r,
 attendance_manager,Attendance manager,daycare.attendance,group_manager,r,"[('centre_id.user_ids', 'in', [user.id])]"
 attendance_reception,Attendance reception,daycare.attendance,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+extra_company,Extra care company,daycare.extra,,crud,"[('company_id','in',company_ids)]"
+extra_admin,Extra care admin,daycare.extra,group_admin,r,
+extra_manager,Extra care manager,daycare.extra,group_manager,r,"[('centre_id.user_ids','in',[user.id])]"
+extra_reception,Extra care reception,daycare.extra,group_reception,cr,"[('centre_id.user_ids','in',[user.id])]"
+charge_company,Charge company,daycare.charge,,crud,"[('company_id','in',company_ids)]"
+charge_admin,Charge admin,daycare.charge,group_admin,r,
+charge_manager,Charge manager,daycare.charge,group_manager,r,"[('centre_id.user_ids','in',[user.id])]"
+charge_accountant,Charge accountant,daycare.charge,group_accountant,r,"[('centre_id.user_ids','in',[user.id])]"

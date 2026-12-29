@@ -1,0 +1,134 @@
+<odoo>
+    <record id="view_extra_list" model="ir.ui.view">
+        <field name="name">daycare.extra.list</field>
+        <field name="model">daycare.extra</field>
+        <field name="arch" type="xml">
+            <list delete="0" export_xlsx="0" decoration-muted="state in ['rejected','superseded']">
+                <field name="child_id"/>
+                <field name="booking_id"/>
+                <field name="room_id"/>
+                <field name="previous_end"/>
+                <field name="requested_end"/>
+                <field name="create_uid" string="Requested By"/>
+                <field name="decision_by" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_extra_form" model="ir.ui.view">
+        <field name="name">daycare.extra.form</field>
+        <field name="model">daycare.extra</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not id or state != 'pending'"
+                            groups="golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_admin"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="not id or state != 'pending'"
+                            groups="golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Booking">
+                            <field name="booking_id" readonly="id" domain="[('state','=','confirmed'),('attendance_state','in',['expected','in_care'])]" options="{'no_create': True}"/>
+                            <field name="child_id"/>
+                            <field name="centre_id"/>
+                            <field name="room_id"/>
+                        </group>
+                        <group string="Extension">
+                            <field name="original_end" required="0"/>
+                            <field name="previous_end" required="0"/>
+                            <field name="requested_end" readonly="id"/>
+                            <field name="rate"/>
+                            <field name="rounding"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" readonly="id" placeholder="Why is additional care requested?"/>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="id">
+                        Save to submit for approval. Only newly chargeable time is added after rounding the total extension.
+                    </div>
+                    <group invisible="not id">
+                        <group string="Request History">
+                            <field name="create_uid" string="Requested By"/>
+                            <field name="create_date" string="Requested At"/>
+                            <field name="decision_by"/>
+                            <field name="decision_at"/>
+                        </group>
+                        <group string="Approved Charge" invisible="not decision_at or state == 'rejected'">
+                            <field name="minutes"/>
+                            <field name="billed_minutes"/>
+                            <field name="currency_id"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_extra_search" model="ir.ui.view">
+        <field name="name">daycare.extra.search</field>
+        <field name="model">daycare.extra</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="child_id"/>
+                <field name="booking_id"/>
+                <filter name="pending" string="Pending" domain="[('state','=','pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state','=','approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state','=','rejected')]"/>
+                <group><filter name="by_centre" string="Centre" context="{'group_by':'centre_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_extra" model="ir.actions.act_window">
+        <field name="name">Extra Care Requests</field>
+        <field name="res_model">daycare.extra</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_request_extra" model="ir.actions.act_window">
+        <field name="name">Request Extra Care</field>
+        <field name="res_model">daycare.extra</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_charge_list" model="ir.ui.view">
+        <field name="name">daycare.charge.list</field>
+        <field name="model">daycare.charge</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" export_xlsx="0" decoration-muted="state in ['zero','void']">
+                <field name="service_date"/>
+                <field name="source_key"/>
+                <field name="centre_id"/>
+                <field name="registration"/>
+                <field name="billing_partner_id"/>
+                <field name="rate"/>
+                <field name="billed_minutes"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount"/>
+                <field name="state" widget="badge" decoration-info="state == 'unbilled'" decoration-success="state == 'billed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_charge_search" model="ir.ui.view">
+        <field name="name">daycare.charge.search</field>
+        <field name="model">daycare.charge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="registration"/>
+                <field name="billing_partner_id"/>
+                <field name="centre_id"/>
+                <filter name="unbilled" string="Unbilled" domain="[('state','=','unbilled')]"/>
+                <filter name="billed" string="Billed" domain="[('state','=','billed')]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by':'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_charge" model="ir.actions.act_window">
+        <field name="name">Charges</field>
+        <field name="res_model">daycare.charge</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
