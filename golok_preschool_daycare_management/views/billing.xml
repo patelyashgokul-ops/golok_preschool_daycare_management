@@ -9,10 +9,16 @@
                     <field name="centre_id" readonly="reviewed" options="{'no_create': True}"/>
                     <field name="assignment_id" readonly="reviewed" domain="[('centre_id','=',centre_id)]"
                            context="{'active_test':False}" options="{'no_create':True}"/>
+                    <field name="company_id"/>
                     <field name="day" readonly="reviewed"/>
+                    <field name="include_fees" readonly="reviewed"/>
+                    <field name="include_extra" readonly="reviewed"/>
+                    <field name="journal_id" readonly="reviewed" groups="account.group_account_invoice"
+                           domain="[('company_id','=',company_id),('type','=','sale')]" options="{'no_create':True}"/>
+                    <field name="invoice_date" readonly="reviewed" groups="account.group_account_invoice"/>
                 </group>
                 <p class="text-muted" invisible="reviewed">
-                    Preview saves eligible charges for the selected registration across all plans.
+                    Preview saves eligible charges across all plans. Leave registration blank for the entire centre.
                     Monthly care is charged in full once per calendar month. No invoice is created.
                 </p>
                 <div invisible="not reviewed or charge_ids" class="alert alert-info" role="alert">
@@ -21,7 +27,7 @@
                 <group invisible="not reviewed or not charge_ids">
                     <field name="charge_ids" nolabel="1" colspan="2">
                         <list create="0" edit="0" delete="0" export_xlsx="0">
-                            <field name="service_date"/>
+                            <field name="registration"/><field name="service_date"/>
                             <field name="kind"/>
                             <field name="billing_partner_id"/>
                             <field name="product_id"/>
@@ -36,6 +42,8 @@
                 <footer>
                     <button type="object" name="action_preview" string="Preview Charges" class="btn-primary" invisible="reviewed"/>
                     <button type="object" name="action_preview" string="Refresh" class="btn-primary" invisible="not reviewed"/>
+                    <button type="object" name="action_invoice" string="Create Draft Invoices" class="btn-primary"
+                            groups="account.group_account_invoice" invisible="not reviewed or not charge_ids or not journal_id"/>
                     <button special="cancel" string="Close"/>
                 </footer>
             </form>

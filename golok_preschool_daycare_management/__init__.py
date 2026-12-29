@@ -8,3 +8,4 @@ from . import extra
 from . import daily
 from . import pickup
 from . import billing
+from . import invoice

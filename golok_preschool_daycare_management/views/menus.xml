@@ -34,4 +34,6 @@
     <menuitem id="menu_handovers" name="Handover History" parent="menu_pickup" action="action_handovers" sequence="30"/>
     <menuitem id="menu_preview" name="Charge Preview" parent="menu_billing" action="action_preview" sequence="5"
               groups="golok_preschool_daycare_management.group_accountant"/>
+    <menuitem id="menu_invoices" name="Daycare Invoices" parent="menu_billing" action="action_invoices" sequence="15"
+              groups="golok_preschool_daycare_management.group_accountant"/>
 </odoo>

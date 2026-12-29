@@ -24,6 +24,7 @@
         "views/daily.xml",
         "views/pickup.xml",
         "views/billing.xml",
+        "views/invoice.xml",
         "views/menus.xml",
     ],
     "demo": ["demo/masters.xml", "demo/plans.xml"],

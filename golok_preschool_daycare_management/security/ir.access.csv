@@ -119,3 +119,7 @@ handover_correction_admin,handover.correction admin,daycare.handover.correction,
 handover_correction_manager,handover.correction manager,daycare.handover.correction,group_manager,cr,"[('handover_id.centre_id.user_ids','in',[user.id])]"
 preview_company,Billing preview company,daycare.billing.preview,,crud,"[('centre_id.company_id','in',company_ids)]"
 preview_accountant,Billing preview accountant,daycare.billing.preview,group_accountant,crud,"[('centre_id.user_ids','in',[user.id])]"
+invoice_source_company,Daycare invoice source company,daycare.invoice.source,,crud,"[('company_id','in',company_ids)]"
+invoice_source_finance,Daycare invoice source accountant,daycare.invoice.source,group_accountant,r,"[('centre_id.user_ids','in',[user.id])] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+daycare_move_scope,Daycare invoice scope,account.move,,crud,"['|',('daycare_centre_id','=',False),('daycare_centre_id.user_ids','in',[user.id])] if user.has_group('golok_preschool_daycare_management.group_accountant') and user.has_group('account.group_account_invoice') else [('daycare_centre_id','=',False)]"
+daycare_line_scope,Daycare line scope,account.move.line,,crud,"['|',('move_id.daycare_centre_id','=',False),('move_id.daycare_centre_id.user_ids','in',[user.id])] if user.has_group('golok_preschool_daycare_management.group_accountant') and user.has_group('account.group_account_invoice') else [('move_id.daycare_centre_id','=',False)]"

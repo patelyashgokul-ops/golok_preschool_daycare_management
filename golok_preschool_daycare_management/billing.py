@@ -140,7 +140,7 @@ class BillingPreview(models.TransientModel):
     _description = "Monthly Charge Preview"
 
     centre_id = fields.Many2one("daycare.centre", required=True)
-    assignment_id = fields.Many2one("daycare.plan.assignment", string="Child Registration", required=True,
+    assignment_id = fields.Many2one("daycare.plan.assignment", string="Child Registration",
                                     help="Choose any assignment for this registration. All applicable plans are included.")
     day = fields.Date(string="Any Date in Billing Month", default=fields.Date.context_today, required=True)
     charge_ids = fields.Many2many("daycare.charge", readonly=True)
@@ -157,14 +157,81 @@ class BillingPreview(models.TransientModel):
                 f"{currency.name} {currency.round(value):,.{currency.decimal_places}f}"
                 for currency, value in amounts.items())
 
-    def action_preview(self):
+    company_id = fields.Many2one(related="centre_id.company_id")
+    journal_id = fields.Many2one("account.journal", groups="account.group_account_invoice")
+    invoice_date = fields.Date(default=fields.Date.context_today, required=True)
+    include_fees = fields.Boolean(default=True)
+    include_extra = fields.Boolean(default=True)
+
+    @api.onchange("centre_id")
+    def _onchange_centre(self):
+        self.assignment_id = False
+        if self.env.user.has_group("account.group_account_invoice"):
+            self.journal_id = self.centre_id.journal_id
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        return super().create([dict(vals, reviewed=False, charge_ids=[Command.clear()]) for vals in vals_list])
+
+    def write(self, vals):
+        if {"reviewed", "charge_ids"} & vals.keys():
+            raise AccessError(_("Refresh the preview to change the selected sources."))
+        return super().write(dict(vals, reviewed=False, charge_ids=[Command.clear()]))
+
+    def _collect(self):
         self.ensure_one()
         self.check_access("read")
-        self.assignment_id.check_access("read")
-        if self.centre_id != self.assignment_id.centre_id:
-            raise ValidationError(_("Choose a child registration at this centre."))
-        charges = self.env["daycare.charge"]._eligible(self.assignment_id, self.day)
-        self.write({"charge_ids": [Command.set(charges.ids)], "reviewed": True})
+        self.centre_id.check_access("read")
+        if not self.env.user.has_group(PREFIX + "accountant"):
+            raise AccessError(_("Only a daycare accountant can review charges."))
+        if not self.include_fees and not self.include_extra:
+            raise ValidationError(_("Include fees, extras or both."))
+        if self.assignment_id:
+            self.assignment_id.check_access("read")
+            if self.centre_id != self.assignment_id.centre_id:
+                raise ValidationError(_("Choose a child registration at this centre."))
+            selectors = self.assignment_id
+        else:
+            first, last = month_bounds(self.day)
+            selectors = self.env["daycare.plan.assignment"].with_context(active_test=False).search([
+                ("centre_id", "=", self.centre_id.id), ("date_start", "<=", last),
+                "|", ("date_end", "=", False), ("date_end", ">=", first)], order="id")
+        by_child = {s.sudo().child_id.id: s for s in selectors}
+        charges = self.env["daycare.charge"]
+        for key in sorted(by_child):
+            charges |= self.env["daycare.charge"]._eligible(by_child[key], self.day)
+        return charges.filtered(lambda c: self.include_extra if c.kind == "extra" else self.include_fees)
+
+    def action_preview(self):
+        with self.env.cr.savepoint():
+            charges = self._collect()
+            super().write({"charge_ids": [Command.set(charges.ids)], "reviewed": True})
         return {"type": "ir.actions.act_window", "name": _("Charge Preview"), "res_model": self._name,
                 "res_id": self.id, "view_mode": "form", "target": "new"}
 
+    def action_invoice(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.env["daycare.invoice.source"]._require_finance(self.centre_id)
+        if not self.reviewed or not self.charge_ids:
+            raise ValidationError(_("Review eligible charges before creating draft invoices."))
+        journal = self.journal_id
+        journal.check_access("read")
+        if not journal or journal.type != "sale" or journal.company_id != self.company_id or not journal.active:
+            raise ValidationError(_("Select an active sales journal for this company."))
+        with self.env.cr.savepoint():
+            charges = self._collect()
+            if set(charges.ids) != set(self.charge_ids.ids):
+                raise ValidationError(_("The eligible charges changed. Refresh the preview."))
+            serialize_rows(charges)
+            groups = defaultdict(list)
+            for row in charges:
+                if journal.currency_id and journal.currency_id != row.currency_id:
+                    raise ValidationError(_("The sales journal currency must match each charge."))
+                groups[row.registration, row.billing_partner_id.id, row.currency_id.id].append(row)
+            moves = self.env["account.move"]
+            for rows in groups.values():
+                moves |= moves._daycare_draft(rows, journal, self.invoice_date)
+        return {"name": _("Daycare Invoices"), "type": "ir.actions.act_window", "res_model": "account.move",
+                "view_mode": "form" if len(moves) == 1 else "list,form",
+                "res_id": moves.id if len(moves) == 1 else False, "domain": [("id", "in", moves.ids)]}

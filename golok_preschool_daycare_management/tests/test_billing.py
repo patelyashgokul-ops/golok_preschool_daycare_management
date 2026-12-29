@@ -12,8 +12,7 @@ from .test_booking import START
 _logger = logging.getLogger(__name__)
 
 
-@freeze_time("2026-12-29 03:30:00")
-class TestBilling(TransactionCase):
+class BillingFixture:
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -63,6 +62,9 @@ class TestBilling(TransactionCase):
                 "attendance_id": booking.attendance_ids.id, "authorization_id": auth.id,
                 "method": "known", "verified": True}).action_handover()
 
+
+@freeze_time("2026-12-29 03:30:00")
+class TestBilling(BillingFixture, TransactionCase):
     def test_t71_demo(self):
         booking = self.check_in(self.assignment, 480, extra=True)
         form = Form(self.preview)
