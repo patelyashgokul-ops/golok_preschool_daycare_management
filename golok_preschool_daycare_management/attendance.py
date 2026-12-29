@@ -87,7 +87,8 @@ class Attendance(models.Model):
 class Booking(models.Model):
     _inherit = "daycare.booking"
 
-    attendance_ids = fields.One2many("daycare.attendance", "booking_id", readonly=True, copy=False)
+    attendance_ids = fields.One2many("daycare.attendance", "booking_id", string="Attendance Records",
+                                    readonly=True, copy=False)
     attendance_state = fields.Selection(
         [("expected", "Expected"), ("in_care", "In Care"), ("completed", "Completed")],
         compute="_compute_visit", store=True, index=True, string="Attendance")
