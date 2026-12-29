@@ -7,3 +7,4 @@ from . import test_attendance
 from . import test_extra
 from . import test_daily
 from . import test_pickup
+from . import test_billing

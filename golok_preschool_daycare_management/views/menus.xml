@@ -32,4 +32,6 @@
     <menuitem id="menu_pickup_queue" name="Pickup Queue" parent="menu_pickup" action="action_pickup_queue" sequence="10" groups="golok_preschool_daycare_management.group_reception"/>
     <menuitem id="menu_authorizations" name="Authorizations" parent="menu_pickup" action="action_authorizations" sequence="20"/>
     <menuitem id="menu_handovers" name="Handover History" parent="menu_pickup" action="action_handovers" sequence="30"/>
+    <menuitem id="menu_preview" name="Charge Preview" parent="menu_billing" action="action_preview" sequence="5"
+              groups="golok_preschool_daycare_management.group_accountant"/>
 </odoo>

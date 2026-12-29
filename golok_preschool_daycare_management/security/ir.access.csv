@@ -117,3 +117,5 @@ handover_reception,handover reception,daycare.handover,group_reception,r,"[('cen
 handover_correction_company,handover.correction company,daycare.handover.correction,,crud,"[('handover_id.company_id','in',company_ids)]"
 handover_correction_admin,handover.correction admin,daycare.handover.correction,group_admin,cr,""
 handover_correction_manager,handover.correction manager,daycare.handover.correction,group_manager,cr,"[('handover_id.centre_id.user_ids','in',[user.id])]"
+preview_company,Billing preview company,daycare.billing.preview,,crud,"[('centre_id.company_id','in',company_ids)]"
+preview_accountant,Billing preview accountant,daycare.billing.preview,group_accountant,crud,"[('centre_id.user_ids','in',[user.id])]"

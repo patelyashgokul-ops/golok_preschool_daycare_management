@@ -1,0 +1,50 @@
+<odoo>
+    <record id="preview_form" model="ir.ui.view">
+        <field name="name">daycare.billing.preview.form</field>
+        <field name="model">daycare.billing.preview</field>
+        <field name="arch" type="xml">
+            <form string="Charge Preview">
+                <group>
+                    <field name="reviewed" invisible="1"/>
+                    <field name="centre_id" readonly="reviewed" options="{'no_create': True}"/>
+                    <field name="assignment_id" readonly="reviewed" domain="[('centre_id','=',centre_id)]"
+                           context="{'active_test':False}" options="{'no_create':True}"/>
+                    <field name="day" readonly="reviewed"/>
+                </group>
+                <p class="text-muted" invisible="reviewed">
+                    Preview saves eligible charges for the selected registration across all plans.
+                    Monthly care is charged in full once per calendar month. No invoice is created.
+                </p>
+                <div invisible="not reviewed or charge_ids" class="alert alert-info" role="alert">
+                    No eligible unbilled charges for this registration and month.
+                </div>
+                <group invisible="not reviewed or not charge_ids">
+                    <field name="charge_ids" nolabel="1" colspan="2">
+                        <list create="0" edit="0" delete="0" export_xlsx="0">
+                            <field name="service_date"/>
+                            <field name="kind"/>
+                            <field name="billing_partner_id"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="rate"/>
+                            <field name="currency_id"/>
+                            <field name="amount"/>
+                        </list>
+                    </field>
+                    <field name="totals"/>
+                </group>
+                <footer>
+                    <button type="object" name="action_preview" string="Preview Charges" class="btn-primary" invisible="reviewed"/>
+                    <button type="object" name="action_preview" string="Refresh" class="btn-primary" invisible="not reviewed"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_preview" model="ir.actions.act_window">
+        <field name="name">Charge Preview</field>
+        <field name="res_model">daycare.billing.preview</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

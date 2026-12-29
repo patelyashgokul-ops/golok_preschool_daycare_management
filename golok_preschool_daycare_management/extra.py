@@ -34,8 +34,8 @@ class Booking(models.Model):
         requests = self.extra_ids.filtered(lambda r: r.state in ("pending", "approved"))
         if requests:
             charges = self.env["daycare.charge"].sudo().search([("extra_id", "in", requests.ids)])
-            if any(charge.state == "billed" for charge in charges):
-                raise ValidationError(_("Billed extra care requires a billing correction."))
+            if any(charge.state in ("reserved", "billed") for charge in charges):
+                raise ValidationError(_("Reserved or billed extra care requires a billing correction."))
             charges.write({"state": "void"})
             requests._set_decision({"state": "superseded"})
 
@@ -63,7 +63,7 @@ class ExtraCare(models.Model):
     decision_by = fields.Many2one("res.users", readonly=True, ondelete="restrict")
     decision_at = fields.Datetime(readonly=True)
     currency_id = fields.Many2one(related="booking_id.assignment_id.currency_id")
-    rate = fields.Monetary(related="booking_id.assignment_id.extra_rate", string="Hourly Rate")
+    rate = fields.Monetary(related="booking_id.assignment_id.extra_rate", string="Unit Rate")
     rounding = fields.Selection(related="booking_id.assignment_id.rounding", string="Rounding")
     minutes = fields.Integer(readonly=True, string="Additional Minutes")
     billed_minutes = fields.Integer(readonly=True, string="New Chargeable Minutes")
@@ -162,18 +162,18 @@ class Charge(models.Model):
     _rec_name = "source_key"
 
     source_key = fields.Char(required=True, readonly=True, index=True)
-    extra_id = fields.Many2one("daycare.extra", required=True, readonly=True, ondelete="restrict", groups=MANAGEMENT)
+    extra_id = fields.Many2one("daycare.extra", readonly=True, ondelete="restrict", groups=MANAGEMENT)
     centre_id = fields.Many2one("daycare.centre", required=True, readonly=True, ondelete="restrict", index=True)
     company_id = fields.Many2one("res.company", required=True, readonly=True, ondelete="restrict", index=True)
     registration = fields.Char(required=True, readonly=True)
     billing_partner_id = fields.Many2one("res.partner", required=True, readonly=True, ondelete="restrict")
     service_date = fields.Date(required=True, readonly=True)
     currency_id = fields.Many2one("res.currency", required=True, readonly=True, ondelete="restrict")
-    rate = fields.Monetary(required=True, readonly=True, string="Hourly Rate")
+    rate = fields.Monetary(required=True, readonly=True, string="Unit Rate")
     billed_minutes = fields.Integer(required=True, readonly=True, string="Chargeable Minutes")
     amount = fields.Monetary(required=True, readonly=True)
     state = fields.Selection([
-        ("unbilled", "Unbilled"), ("billed", "Billed"), ("zero", "No Charge"), ("void", "Void"),
+        ("unbilled", "Unbilled"), ("reserved", "Reserved"), ("billed", "Billed"), ("zero", "No Charge"), ("void", "Void"),
     ], required=True, readonly=True, index=True)
     _unique_source = models.Constraint("UNIQUE(source_key)", "This service already has a charge.")
     _unique_extra = models.Constraint("UNIQUE(extra_id)", "This approval already has a charge.")
