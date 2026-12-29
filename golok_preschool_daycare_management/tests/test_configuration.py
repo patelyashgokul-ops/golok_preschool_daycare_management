@@ -57,6 +57,7 @@ class TestDaycareConfiguration(TransactionCase):
                 groups.create({"name": "Invalid", "centre_id": self.centre.id,
                                "min_months": low, "max_months": high})
         group = groups.create({"name": "Infant", "centre_id": self.centre.id, "max_months": 12})
+        self.assertEqual(group.min_months, 0)
         activity = self.env["daycare.activity.type"].create({"name": "Art", "centre_id": self.centre.id})
         for master in (group, activity, self.meal):
             self.assertEqual(master.company_id, self.company)
@@ -72,6 +73,8 @@ class TestDaycareConfiguration(TransactionCase):
         journal = self.env["account.journal"].create({
             "name": "Daycare Sales", "code": "DCS", "type": "sale", "company_id": self.company.id})
         self.centre.write({"journal_id": journal.id})
+        with self.assertRaises(AccessError):
+            self.hidden.with_user(self.users["admin"]).write({"journal_id": journal.id})
         with self.assertRaises(ValidationError):
             self.foreign.write({"journal_id": journal.id})
 
@@ -102,6 +105,8 @@ class TestDaycareConfiguration(TransactionCase):
             self.centre.with_user(admin).write({"company_id": self.other.id})
         with self.assertRaises(UserError):
             self.foreign.write({"user_ids": [Command.link(admin.id)]})
+        with self.assertRaises(ValidationError):
+            self.centre.write({"user_ids": [Command.link(self.env.ref("base.public_user").id)]})
 
     def test_t86_manager_scope(self):
         manager = self.users["manager"]

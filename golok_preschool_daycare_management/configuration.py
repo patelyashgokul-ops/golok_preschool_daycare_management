@@ -44,11 +44,10 @@ class Centre(models.Model):
 
     _company_code = models.Constraint("UNIQUE(company_id, code)", "Centre codes must be unique per company.")
 
-    @staticmethod
-    def _clean_code(code):
+    def _clean_code(self, code):
         value = (code or "").strip().upper()
         if not value:
-            raise ValidationError(_("Enter a centre code."))
+            raise ValidationError(self.env._("Enter a centre code."))
         return value
 
     @api.model_create_multi
@@ -70,6 +69,12 @@ class Centre(models.Model):
                 raise ValidationError(_("Choose opening and closing hours within one day, in that order."))
             if not any(centre[day] for day in WEEK):
                 raise ValidationError(_("Select at least one working day."))
+
+    @api.constrains("user_ids")
+    def _check_staff(self):
+        for centre in self:
+            if any(user.share for user in centre.with_context(active_test=False).user_ids):
+                raise ValidationError(_("Only internal users can be assigned to a centre."))
 
     @api.constrains("billing_day", "journal_id", "company_id")
     def _check_billing(self):
@@ -115,7 +120,7 @@ class AgeGroup(models.Model):
     _inherit = "daycare.centre.master"
     _description = "Age Group"
 
-    min_months = fields.Integer(string="Minimum Age (Months)", required=True)
+    min_months = fields.Integer(string="Minimum Age (Months)", required=True, default=0)
     max_months = fields.Integer(string="Maximum Age (Months)", required=True)
 
     @api.constrains("min_months", "max_months")
