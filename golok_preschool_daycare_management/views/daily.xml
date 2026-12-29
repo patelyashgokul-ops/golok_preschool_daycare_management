@@ -1,0 +1,144 @@
+<odoo>
+    <record id="ingredient_list" model="ir.ui.view">
+        <field name="name">daycare.ingredient.list</field>
+        <field name="model">daycare.ingredient</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="centre_id"/><field name="name"/><field name="active"/></list>
+        </field>
+    </record>
+    <record id="action_ingredients" model="ir.actions.act_window">
+        <field name="name">Ingredients</field>
+        <field name="res_model">daycare.ingredient</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="meal_list" model="ir.ui.view">
+        <field name="name">daycare.meal.list</field>
+        <field name="model">daycare.meal</field>
+        <field name="arch" type="xml">
+            <list export_xlsx="0" decoration-warning="incomplete">
+                <field name="care_date"/><field name="room_id"/><field name="meal_type_id"/>
+                <field name="serve_at"/><field name="menu"/><field name="incomplete"/>
+            </list>
+        </field>
+    </record>
+    <record id="meal_form" model="ir.ui.view">
+        <field name="name">daycare.meal.form</field>
+        <field name="model">daycare.meal</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <sheet>
+                    <group>
+                        <field name="room_id" readonly="id"/>
+                        <field name="centre_id" invisible="1"/>
+                        <field name="serve_at"/><field name="care_date"/>
+                        <field name="meal_type_id" domain="[('centre_id','=',centre_id)]"/>
+                        <field name="menu"/>
+                        <field name="ingredient_ids" widget="many2many_tags" domain="[('centre_id','=',centre_id)]"/>
+                        <field name="incomplete"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not incomplete">
+                        Unknown ingredients require review before serving.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_meals" model="ir.actions.act_window">
+        <field name="name">Meal Plans</field>
+        <field name="res_model">daycare.meal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="daily_list" model="ir.ui.view">
+        <field name="name">daycare.daily.list</field>
+        <field name="model">daycare.daily</field>
+        <field name="arch" type="xml">
+            <list export_xlsx="0" decoration-muted="not current">
+                <field name="care_date"/><field name="child_id"/><field name="room_id"/>
+                <field name="occurred_at"/><field name="kind"/><field name="mood"/>
+                <field name="create_uid" string="Recorded By"/><field name="current"/>
+            </list>
+        </field>
+    </record>
+    <record id="daily_form" model="ir.ui.view">
+        <field name="name">daycare.daily.form</field>
+        <field name="model">daycare.daily</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <header>
+                    <button type="object" name="action_correct" string="Record Correction" invisible="not id or not current"
+                            groups="golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_admin"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="child_id" readonly="previous_id" force_save="1"/>
+                            <field name="centre_id" invisible="1"/>
+                            <field name="room_id" domain="[('centre_id','=',centre_id)]"/>
+                            <field name="kind" readonly="previous_id" force_save="1"/>
+                            <field name="occurred_at"/>
+                            <field name="nap_end" invisible="kind != 'nap'" required="kind == 'nap'"/>
+                            <field name="minutes" invisible="kind != 'nap'"/>
+                            <field name="activity_id" invisible="kind != 'activity'" required="kind == 'activity'"
+                                   domain="[('centre_id','=',centre_id)]"/>
+                            <field name="mood"/>
+                        </group>
+                        <group>
+                            <field name="current" invisible="not id"/>
+                            <field name="create_uid" string="Staff" invisible="not id"/>
+                            <field name="create_date" invisible="not id"/>
+                            <field name="attendance_id" invisible="not id"/>
+                            <field name="previous_id" invisible="not previous_id" force_save="1"/>
+                            <field name="reason" invisible="not previous_id" required="previous_id"/>
+                        </group>
+                    </group>
+                    <group invisible="kind != 'meal'">
+                        <field name="meal_id" domain="[('room_id','=',room_id)]" required="kind == 'meal'"/>
+                        <field name="warning" class="text-danger"/>
+                        <field name="consumption" required="kind == 'meal'"/>
+                    </group>
+                    <group>
+                        <field name="notes" required="kind in ['note','incident']"/>
+                        <field name="action_taken" invisible="kind != 'incident'" required="kind == 'incident'"/>
+                    </group>
+                    <div class="text-muted" invisible="id">Saving completes the entry. Only management can record a correction.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_daily" model="ir.actions.act_window">
+        <field name="name">Care Entries</field>
+        <field name="res_model">daycare.daily</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="report_daily" model="ir.actions.report">
+        <field name="name">Daily Care Summary</field>
+        <field name="model">daycare.daily</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_preschool_daycare_management.daily_summary</field>
+        <field name="binding_model_id" ref="model_daycare_daily"/>
+        <field name="group_ids" eval="[(4, ref('group_manager')), (4, ref('group_admin'))]"/>
+    </record>
+    <template id="daily_summary">
+        <html><head><meta charset="utf-8"/></head><body><main>
+            <div style="font: 15px/1.5 Arial, sans-serif; color: #17334a; padding: 25px;">
+                <div style="border-top: 6px solid #18776c; padding-top: 16px; color: #18776c;">
+                    <strong t-out="child.centre_id.name"/> · CONFIDENTIAL
+                </div>
+                <h1 style="margin-bottom: 0;">Daily Care Summary</h1>
+                <h2><span t-out="child.name"/> · <span t-out="day.strftime('%d %b %Y')"/></h2>
+                <p>Centre time · <span t-out="child.centre_id.tz"/></p>
+                <div t-foreach="docs" t-as="row" style="page-break-inside: avoid; border-top: 1px solid #b8cccf; padding: 14px 0;">
+                    <strong style="color: #18776c;" t-out="clock(row.occurred_at)"/>
+                    <strong t-if="row.nap_end"> – <span t-out="clock(row.nap_end)"/> (<span t-out="row.minutes"/> minutes)</strong>
+                    · <strong t-out="kinds[row.kind]"/> · <span t-out="row.room_id.name"/>
+                    <div t-if="row.meal_id"><span t-out="row.meal_id.meal_type_id.name"/> · <span t-out="row.meal_id.menu"/> · <span t-out="statuses[row.consumption]"/></div>
+                    <div t-if="row.activity_id" t-out="row.activity_id.name"/>
+                    <div t-if="row.mood">Mood · <span t-out="row.mood"/></div>
+                    <div style="white-space: pre-wrap;" t-if="row.notes" t-out="row.notes"/>
+                    <div t-if="row.action_taken">Response · <span t-out="row.action_taken"/></div>
+                    <small>Recorded by <span t-out="row.create_uid.name"/></small>
+                </div>
+            </div>
+        </main></body></html>
+    </template>
+</odoo>

@@ -5,3 +5,4 @@ from . import booking
 from . import changes
 from . import attendance
 from . import extra
+from . import daily

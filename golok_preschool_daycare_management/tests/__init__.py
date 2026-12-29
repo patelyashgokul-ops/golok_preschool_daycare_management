@@ -5,3 +5,4 @@ from . import test_booking
 from . import test_changes
 from . import test_attendance
 from . import test_extra
+from . import test_daily
