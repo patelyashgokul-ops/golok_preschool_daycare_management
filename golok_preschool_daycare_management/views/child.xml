@@ -128,6 +128,7 @@
                 <field name="relationship"/>
                 <field name="is_primary"/>
                 <field name="emergency"/>
+                <button name="action_make_primary" type="object" string="Make Primary" invisible="is_primary or not active or not id"/>
                 <field name="active" column_invisible="True"/>
             </list>
         </field>

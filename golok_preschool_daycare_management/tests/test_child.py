@@ -17,6 +17,7 @@ class TestDaycareChildren(TransactionCase):
         super().setUpClass()
         cls.users = {
             role: new_test_user(cls.env, login="children_" + role, groups=MODULE + ".group_" + role,
+                                context={"no_reset_password": True},
                                 company_id=cls.env.company.id, company_ids=[Command.set([cls.env.company.id])])
             for role in ("admin", "manager", "reception", "caregiver", "accountant")
         }
@@ -91,7 +92,7 @@ class TestDaycareChildren(TransactionCase):
 
     def test_t10_activation(self):
         primary = self.link(self.priya, True)
-        self.link(self.rahul)
+        second = self.link(self.rahul)
         self.aarav.write({"billing_partner_id": self.rahul.id})
         self.managed.action_activate()
         self.assertEqual(self.aarav.state, "active")
@@ -101,6 +102,11 @@ class TestDaycareChildren(TransactionCase):
             primary.with_user(self.manager).action_archive()
         with self.assertRaises(AccessError):
             primary.write({"emergency": False})
+        with self.assertRaises(AccessError):
+            second.action_make_primary()
+        second.with_user(self.manager).action_make_primary()
+        self.assertTrue(second.is_primary)
+        self.assertFalse(primary.is_primary)
 
     def test_t11_reception_scope(self):
         with self.assertRaises(AccessError):
@@ -190,6 +196,9 @@ class TestDaycareChildren(TransactionCase):
         self.activate()
         with self.assertRaises(AccessError):
             self.aarav.with_user(self.carer).read(["photo", "document"])
+        with self.assertRaises(AccessError):
+            self.env["ir.binary"].with_user(self.carer)._get_stream_from(
+                self.aarav.with_user(self.carer), "document")
         self.assertFalse(self.env["ir.attachment"].search([
             ("res_model", "=", "daycare.child"), ("res_id", "=", self.aarav.id), ("res_field", "=", "document")]))
         for record in (self.aarav, self.care()):
@@ -220,6 +229,19 @@ class TestDaycareChildren(TransactionCase):
         self.assertTrue(self.aarav.active)
 
     def test_t20_form_and_search(self):
+        form = Form(self.children.with_user(self.reception))
+        form.name = "Riya Patel"
+        form.centre_id = self.centre
+        form.age_group_id = self.age
+        form.birth_date = date(2022, 3, 1)
+        with form.guardian_ids.new() as link:
+            link.partner_id = self.priya
+            link.relationship = "Parent"
+            link.is_primary = True
+        form.billing_partner_id = self.priya
+        child = form.save()
+        self.assertEqual(child.guardian_ids.partner_id.id, self.priya.id)
+        self.assertTrue(child.registration.startswith("CH/"))
         with Form(self.aarav.with_user(self.reception)) as form:
             form.name = "Aarav Patel"
         self.assertIn(self.aarav, self.aarav.search([("registration", "=", self.aarav.registration)]))

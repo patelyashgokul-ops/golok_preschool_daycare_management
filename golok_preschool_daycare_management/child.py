@@ -27,7 +27,7 @@ class Child(models.Model):
     _check_company_auto = True
     _rec_names_search = ["name", "registration"]
 
-    registration = fields.Char(required=True, readonly=True, copy=False, index=True)
+    registration = fields.Char(required=True, readonly=True, copy=False, index=True, default="New")
     name = fields.Char(required=True)
     centre_id = fields.Many2one("daycare.centre", required=True, ondelete="restrict", index=True)
     company_id = fields.Many2one(related="centre_id.company_id", store=True, index=True)
@@ -55,10 +55,10 @@ class Child(models.Model):
 
     _unique_registration = models.Constraint("UNIQUE(registration)", "Registration must be unique.")
 
-    @api.depends("birth_date")
+    @api.depends("birth_date", "centre_id.tz")
     def _compute_age(self):
-        today = fields.Date.context_today(self)
         for child in self:
+            today = fields.Date.context_today(child.with_context(tz=child.centre_id.tz or "UTC"))
             child.age = relativedelta(today, child.birth_date).years if child.birth_date else 0
 
     @api.depends("allergy_ids.active", "dietary_ids.active", "health_ids.active")
@@ -71,7 +71,8 @@ class Child(models.Model):
     @api.constrains("birth_date", "admission_date")
     def _check_dates(self):
         for child in self:
-            if child.birth_date > fields.Date.today() or child.birth_date > child.admission_date:
+            today = fields.Date.context_today(child.with_context(tz=child.centre_id.tz or "UTC"))
+            if child.birth_date > today or child.birth_date > child.admission_date:
                 raise ValidationError(_("Birth must not be in the future or after admission."))
 
     @api.constrains("centre_id", "company_id", "age_group_id", "sibling_id", "caregiver_ids")
@@ -188,9 +189,12 @@ class ChildLink(models.AbstractModel):
         self.check_access("write")
         if {"centre_id", "company_id", "child_id"} & vals.keys():
             raise AccessError(_("Linked child and centre cannot be changed."))
-        result = super().write(vals)
+        result = self._write_link(vals)
         self._after_change()
         return result
+
+    def _write_link(self, vals):
+        return super().write(vals)
 
 
 class Guardian(models.Model):
@@ -207,6 +211,22 @@ class Guardian(models.Model):
     active = fields.Boolean(default=True)
     _unique_guardian = models.Constraint("UNIQUE(child_id, partner_id)", "This guardian is already linked.")
     _one_primary = models.UniqueIndex("(child_id) WHERE active AND is_primary", "Only one primary guardian is allowed.")
+
+    def action_make_primary(self):
+        self.ensure_one()
+        self.check_access("write")
+        child = self.child_id
+        child._check_editable()
+        if not self.active or not child.active:
+            raise ValidationError(_("Restore the child and guardian before changing the primary contact."))
+        # Switch both flags in one transaction. Validate the final pair only.
+        current = child.with_context(active_test=True).guardian_ids.filtered("is_primary")
+        with self.env.cr.savepoint():
+            if current:
+                current._write_link({"is_primary": False})
+            self._write_link({"is_primary": True})
+            self._after_change()
+        return True
 
     @api.constrains("partner_id", "company_id")
     def _check_partner(self):

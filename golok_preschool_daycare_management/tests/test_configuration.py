@@ -17,6 +17,7 @@ class TestDaycareConfiguration(TransactionCase):
         cls.other = cls.env["res.company"].create({"name": "Other Daycare Company"})
         cls.users = {
             role: new_test_user(cls.env, login="dc_" + role, groups=MODULE + ".group_" + role,
+                                context={"no_reset_password": True},
                                 company_id=cls.company.id, company_ids=[Command.set([cls.company.id])])
             for role in ("admin", "manager", "reception", "caregiver", "accountant")
         }
