@@ -1,6 +1,6 @@
 {
     "name": "Preschool & Daycare Management System",
-    "summary": "Manage daycare centres, child registrations, guardians and private care instructions",
+    "summary": "Manage daycare enrolment, care plans, rooms and bookings",
     "version": "20.0.1.0.0",
     "category": "Education",
     "author": "Golok Technology",
@@ -17,6 +17,7 @@
         "views/masters.xml",
         "views/child.xml",
         "views/plan.xml",
+        "views/booking.xml",
         "views/menus.xml",
     ],
     "demo": ["demo/masters.xml", "demo/plans.xml"],

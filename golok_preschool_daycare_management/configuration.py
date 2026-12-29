@@ -175,5 +175,6 @@ class Attachment(models.Model):
                 "daycare.child", "daycare.guardian", "daycare.child.history",
                 "daycare.health", "daycare.dietary", "daycare.allergy",
                 "daycare.plan", "daycare.plan.assignment",
+                "daycare.room", "daycare.booking",
             }:
                 raise ValidationError(_("Standalone attachments are disabled for this daycare record."))
