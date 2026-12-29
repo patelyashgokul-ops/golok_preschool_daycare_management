@@ -1,0 +1,56 @@
+<templates>
+    <t t-name="golok_preschool_daycare_management.Dashboard">
+        <div class="o_action golok_daycare">
+            <div class="o_content">
+                <div class="gd_wrap">
+                    <t t-set="s" t-value="this.state"/>
+                    <t t-set="d" t-value="s.data"/>
+                    <header>
+                        <div>
+                            <div class="gd_brand">PRESCHOOL &amp; DAYCARE</div>
+                            <h1>Centre overview</h1>
+                            <div t-if="d and d.stamp" class="gd_stamp">Updated <t t-out="d.stamp"/></div>
+                        </div>
+                        <button class="gd_refresh" t-on-click="this.refresh" t-att-disabled="s.busy">
+                            <i class="fa fa-refresh me-2"/>Refresh
+                        </button>
+                    </header>
+                    <fieldset t-if="d and d.centre" t-att-disabled="s.busy">
+                        <label>Company / Centre
+                            <select t-on-change="(ev) => this.change('centre', ev)">
+                                <option t-foreach="d.centres" t-as="c" t-key="c.id" t-att-selected="c.id === s.centre" t-att-value="c.id">
+                                    <t t-out="c.company"/> · <t t-out="c.name"/>
+                                </option>
+                            </select>
+                        </label>
+                        <label t-if="d.rooms.length">Room
+                            <select t-on-change="(ev) => this.change('room', ev)">
+                                <option value="">All rooms</option>
+                                <option t-foreach="d.rooms" t-as="r" t-key="r.id" t-att-selected="r.id === s.room" t-att-value="r.id" t-out="r.name"/>
+                            </select>
+                        </label>
+                        <t t-if="d.operations">
+                            <label>From<input type="date" t-att-value="s.start" t-on-change="(ev) => this.change('start', ev)"/></label>
+                            <label>Through<input type="date" t-att-value="s.end" t-on-change="(ev) => this.change('end', ev)"/></label>
+                        </t>
+                    </fieldset>
+                    <div t-if="s.busy" role="status" class="gd_notice">Updating centre information…</div>
+                    <div t-elif="s.error" role="alert" class="gd_notice" t-out="s.error"/>
+                    <div t-elif="!d || !d.centre" class="gd_notice">No active centre assigned.</div>
+                    <t t-else="">
+                        <p t-if="d.operations" class="gd_hint">Dates apply to bookings and completed pickups. Live figures refresh every minute.</p>
+                        <div class="gd_grid">
+                            <button t-foreach="d.cards" t-as="card" t-key="card.key" t-att-data-key="card.key"
+                                    t-on-click="() => this.open(card)" class="gd_card">
+                                <span class="gd_label"><i t-att-class="'fa fa-' + (this.icons[card.key] || 'money')"/>
+                                    <t t-out="card.label"/><i class="fa fa-angle-right ms-auto"/></span>
+                                <strong t-out="card.value"/>
+                                <span class="gd_detail" t-out="card.detail"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,49 @@
+.golok_daycare {
+    background: #F8F5EC;
+    color: #142D4C;
+    .o_content { overflow: auto; }
+    .gd_wrap { max-width: 1360px; margin: auto; padding: clamp(12px, 3vw, 44px); }
+    header {
+        background: #142D4C;
+        border-radius: 18px 18px 0 0;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        h1 { color: #fff; margin: 8px 0; font-size: clamp(23px, 3vw, 34px); }
+    }
+    .gd_brand { color: #e7c988; font-weight: 700; letter-spacing: 2px; font-size: 12px; }
+    .gd_stamp { color: #dae4ec; font-size: 13px; }
+    button { color: inherit; }
+    .gd_refresh { background: #F8F5EC; border: 0; border-radius: 8px; padding: 12px; white-space: nowrap; }
+    fieldset {
+        display: flex; flex-wrap: wrap; gap: 16px; background: white;
+        padding: 22px 30px; border-bottom: 3px solid #C6A15B; border-radius: 0 0 16px 16px;
+        label { flex: 1 1 145px; min-width: 0; font-weight: 600; }
+        label:first-child { flex: 2 1 250px; }
+        input, select { background: white; color: #142D4C; width: 100%; min-width: 0; margin-top: 6px;
+            border: 1px solid #cdd6df; font-weight: 400; border-radius: 7px; height: 42px; padding: 0 10px; }
+    }
+    .gd_grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(248px,100%),1fr)); gap: 18px; margin-top: 18px; }
+    .gd_card {
+        display: flex; flex-direction: column; text-align: left; padding: 22px; border-radius: 14px;
+        border: 1px solid #e4e1d7; background: white; box-shadow: 0 4px 10px #142d4c08;
+        &:hover, &:focus-visible { border-color: #C6A15B; box-shadow: 0 6px 15px #142d4c15; }
+        strong { font-size: 32px; margin: 14px 0 6px; overflow-wrap: anywhere; max-width: 100%; }
+    }
+    .gd_label { font-size: 16px; font-weight: 600; display: flex; gap: 10px; align-items: center; width: 100%; }
+    .gd_label i { color: #97722f; font-size: 19px; }
+    .gd_hint, .gd_notice { margin: 20px 2px 0; }
+    .gd_hint, .gd_detail { color: #516277; font-size: 13px; }
+    @media(max-width: 600px) {
+        header, fieldset { padding: 16px; }
+        fieldset { gap: 10px; }
+        fieldset label { flex-basis: 42%; }
+        fieldset label:nth-child(2) { flex-basis: 100%; }
+        .gd_grid { gap: 10px; }
+        .gd_card { padding: 14px 18px; }
+        .gd_card strong { margin: 4px 0; }
+        .gd_refresh { padding: 10px 8px; }
+    }
+}
