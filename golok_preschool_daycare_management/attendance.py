@@ -62,7 +62,7 @@ class Attendance(models.Model):
         })
 
     def _verify_handover(self, handover):
-        return (isinstance(handover, models.BaseModel) and handover._name == "daycare.handover"
+        return (isinstance(handover, type(self.env["daycare.handover"]))
                 and len(handover) == 1 and handover.attendance_id.id == self.id
                 and handover.verified_by.id == self.env.uid and handover.method
                 and handover.authorization_id._valid_for(self.child_id, handover.verified_at))
@@ -174,3 +174,4 @@ class Booking(models.Model):
             self.env["daycare.attendance"]._record_arrival(self, now)
             self._refresh_presence()
         return True
+
