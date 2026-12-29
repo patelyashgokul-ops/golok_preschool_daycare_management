@@ -76,7 +76,9 @@ class Centre(models.Model):
         for centre in self:
             if not 1 <= centre.billing_day <= 28:
                 raise ValidationError(_("Choose a billing day from 1 to 28."))
-            journal = centre.sudo().journal_id
+            journal = centre.journal_id
+            if journal:
+                journal.check_access("read")
             if journal and (journal.company_id.id != centre.company_id.id or journal.type != "sale"):
                 raise ValidationError(_("Use a sales journal from the centre's company."))
 
@@ -91,10 +93,13 @@ class CentreMaster(models.AbstractModel):
     centre_id = fields.Many2one("daycare.centre", required=True, ondelete="restrict", index=True)
     company_id = fields.Many2one(related="centre_id.company_id", store=True, index=True)
 
-    @api.constrains("centre_id")
+    @api.constrains("centre_id", "company_id")
     def _check_centre(self):
-        for centre in self.centre_id:
+        for record in self:
+            centre = record.centre_id
             centre.check_access("read")
+            if record.company_id != centre.company_id:
+                raise ValidationError(_("The company must match the centre."))
             if not centre.active:
                 raise ValidationError(_("Select an active centre."))
 

@@ -1,7 +1,7 @@
 from psycopg2.errors import UniqueViolation
 
 from odoo import Command
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user
 from odoo.tools import mute_logger
 
@@ -100,7 +100,7 @@ class TestDaycareConfiguration(TransactionCase):
             centres.create({"name": "Forbidden", "code": "NO", "company_id": self.other.id})
         with self.assertRaises(ValidationError):
             self.centre.with_user(admin).write({"company_id": self.other.id})
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError):
             self.foreign.write({"user_ids": [Command.link(admin.id)]})
 
     def test_t86_manager_scope(self):

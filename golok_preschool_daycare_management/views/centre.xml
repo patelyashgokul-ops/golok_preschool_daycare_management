@@ -52,7 +52,7 @@
                     </group>
                     <group string="Billing" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_accountant">
                         <field name="billing_day"/>
-                        <field name="journal_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="journal_id" groups="account.group_account_invoice,account.group_account_readonly" options="{'no_create': True, 'no_open': True}"/>
                     </group>
                 </sheet>
             </form>
