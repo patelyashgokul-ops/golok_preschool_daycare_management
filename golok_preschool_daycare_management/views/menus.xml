@@ -5,6 +5,7 @@
     <menuitem id="menu_guardian" name="Guardians" parent="menu_children" action="action_guardian" sequence="20"/>
     <menuitem id="menu_assignment" name="Care Plan Assignments" parent="menu_children" action="action_assignment" sequence="30"/>
     <menuitem id="menu_schedule" name="Schedule" parent="menu_daycare" sequence="15"/>
+    <menuitem id="menu_today" name="Today's Attendance" parent="menu_schedule" action="action_attendance" sequence="5"/>
     <menuitem id="menu_booking" name="Bookings" parent="menu_schedule" action="action_booking" sequence="10"/>
     <menuitem id="menu_room" name="Rooms" parent="menu_schedule" action="action_room" sequence="20"/>
     <menuitem id="menu_generate" name="Generate Monthly Bookings" parent="menu_schedule" action="action_generate"

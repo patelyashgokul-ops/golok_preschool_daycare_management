@@ -3,3 +3,4 @@ from . import child
 from . import plan
 from . import booking
 from . import changes
+from . import attendance

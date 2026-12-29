@@ -3,3 +3,4 @@ from . import test_child
 from . import test_plan
 from . import test_booking
 from . import test_changes
+from . import test_attendance

@@ -16,6 +16,7 @@
                             <span class="fs-2 fw-bold"><field name="reserved_now"/> / <field name="capacity"/></span>
                             <span>reserved now</span>
                         </div>
+                        <div><field name="present_now"/> in care</div>
                         <span t-if="record.conflict.raw_value" class="text-danger fw-bold">Capacity conflict</span>
                         <footer><field name="caregiver_id" widget="many2one_avatar_user"/></footer>
                     </t>
@@ -34,6 +35,7 @@
                 <field name="age_group_id"/>
                 <field name="caregiver_id"/>
                 <field name="reserved_now"/>
+                <field name="present_now"/>
                 <field name="capacity"/>
                 <field name="conflict"/>
                 <field name="active" column_invisible="True"/>
@@ -63,6 +65,7 @@
                         <group string="Capacity">
                             <field name="capacity"/>
                             <field name="reserved_now" invisible="not id"/>
+                            <field name="present_now" invisible="not id"/>
                             <field name="conflict" invisible="not id"/>
                         </group>
                     </group>
@@ -107,7 +110,10 @@
                     <button name="%(action_booking_change)d" type="action" string="Change Booking"
                             groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager"
                             context="{'default_booking_id': id, 'default_start_at': start_at, 'default_end_at': end_at}"
-                            invisible="state != 'confirmed'"/>
+                            invisible="state != 'confirmed' or attendance_state == 'completed'"/>
+                    <button name="action_check_in" type="object" string="Check In" class="btn-primary"
+                            groups="golok_preschool_daycare_management.group_reception"
+                            invisible="attendance_state != 'expected' or not centre_today"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
                 </header>
                 <sheet>
@@ -131,6 +137,21 @@
                         </group>
                     </group>
                     <p>Start and end use your Odoo time zone. The centre date and working hours use the centre time zone.</p>
+                    <field name="centre_today" invisible="1"/>
+                    <group string="Attendance" invisible="state != 'confirmed'">
+                        <group>
+                            <field name="attendance_state"/>
+                            <field name="arrival"/>
+                            <field name="checked_in_by"/>
+                            <field name="late_arrival"/>
+                        </group>
+                        <group>
+                            <field name="approved_end"/>
+                            <field name="late_pickup"/>
+                            <field name="departure" invisible="attendance_state != 'completed'"/>
+                            <field name="actual_minutes" invisible="attendance_state != 'completed'"/>
+                        </group>
+                    </group>
                     <group string="Confirmation" invisible="state == 'draft'">
                         <field name="confirmed_by"/>
                         <field name="confirmed_at"/>
