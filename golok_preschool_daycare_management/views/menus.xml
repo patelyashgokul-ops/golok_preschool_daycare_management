@@ -3,6 +3,7 @@
     <menuitem id="menu_children" name="Children" parent="menu_daycare" sequence="10"/>
     <menuitem id="menu_child" name="Children" parent="menu_children" action="action_child" sequence="10"/>
     <menuitem id="menu_guardian" name="Guardians" parent="menu_children" action="action_guardian" sequence="20"/>
+    <menuitem id="menu_assignment" name="Care Plan Assignments" parent="menu_children" action="action_assignment" sequence="30"/>
     <menuitem id="menu_care" name="Care Instructions" parent="menu_daycare" sequence="20"/>
     <menuitem id="menu_allergy" name="Allergies" parent="menu_care" action="action_allergy" sequence="10"/>
     <menuitem id="menu_dietary" name="Dietary Requirements" parent="menu_care" action="action_dietary" sequence="20"/>
@@ -13,4 +14,5 @@
     <menuitem id="menu_age_group" name="Age Groups" parent="menu_configuration" action="action_age_group" sequence="30"/>
     <menuitem id="menu_activity_type" name="Activity Types" parent="menu_configuration" action="action_activity_type" sequence="40"/>
     <menuitem id="menu_meal_type" name="Meal Types" parent="menu_configuration" action="action_meal_type" sequence="50"/>
+    <menuitem id="menu_plan" name="Care Plans" parent="menu_configuration" action="action_plan" sequence="60"/>
 </odoo>

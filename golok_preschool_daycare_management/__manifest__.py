@@ -16,9 +16,10 @@
         "views/centre.xml",
         "views/masters.xml",
         "views/child.xml",
+        "views/plan.xml",
         "views/menus.xml",
     ],
-    "demo": ["demo/masters.xml"],
+    "demo": ["demo/masters.xml", "demo/plans.xml"],
     "application": True,
     "installable": True,
 }
