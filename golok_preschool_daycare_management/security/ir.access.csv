@@ -59,3 +59,12 @@ assignment_admin,Assignment admin,daycare.plan.assignment,group_admin,cru,
 assignment_manager,Assignment manager,daycare.plan.assignment,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
 assignment_reception,Assignment reception,daycare.plan.assignment,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
 assignment_accountant,Assignment accountant,daycare.plan.assignment,group_accountant,r,"[('centre_id.user_ids', 'in', [user.id])]"
+room_company,Room company,daycare.room,,crud,"[('company_id', 'in', company_ids)]"
+room_admin,Room admin,daycare.room,group_admin,cru,
+room_manager,Room manager,daycare.room,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+room_reception,Room reception,daycare.room,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
+room_caregiver,Room caregiver,daycare.room,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id]), ('caregiver_id', '=', user.id), ('active', '=', True), ('centre_id.active', '=', True)]"
+booking_company,Booking company,daycare.booking,,crud,"[('company_id', 'in', company_ids)]"
+booking_admin,Booking admin,daycare.booking,group_admin,cru,
+booking_manager,Booking manager,daycare.booking,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+booking_reception,Booking reception,daycare.booking,group_reception,cru,"[('centre_id.user_ids', 'in', [user.id])]"
