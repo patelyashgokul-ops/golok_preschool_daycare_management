@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 from psycopg2.errors import UniqueViolation
 
@@ -138,7 +139,10 @@ class TestDaily(TransactionCase):
         for phrase in (b"Private detail", b"peanut", b"Riya Patel"):
             self.assertNotIn(phrase, html)
         if os.getenv("DAYCARE_SAMPLE"):
-            pdf, fmt = reports.with_context(force_report_rendering=True)._render_qweb_pdf(REPORT, row.ids)
+            # The TransactionCase cursor cannot serve concurrent HTTP asset requests.
+            # Keep the real renderer and inline report CSS, omit shared web bundles here only.
+            with patch.object(type(self.env["ir.qweb"]), "_get_asset_nodes", return_value=[]):
+                pdf, fmt = reports.with_context(force_report_rendering=True)._render_qweb_pdf(REPORT, row.ids)
             self.assertEqual(fmt, "pdf")
             self.assertTrue(pdf.startswith(b"%PDF"))
             Path(os.environ["DAYCARE_SAMPLE"]).write_bytes(pdf)

@@ -120,7 +120,7 @@
     </record>
     <template id="daily_summary">
         <html><head><meta charset="utf-8"/></head><body><main>
-            <div style="font: 15px/1.5 Arial, sans-serif; color: #17334a; padding: 25px;">
+            <div class="article" style="font: 15px/1.5 Arial, sans-serif; color: #17334a; padding: 25px;">
                 <div style="border-top: 6px solid #18776c; padding-top: 16px; color: #18776c;">
                     <strong t-out="child.centre_id.name"/> · CONFIDENTIAL
                 </div>
