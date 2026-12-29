@@ -1,5 +1,5 @@
 <odoo>
-    <menuitem id="menu_daycare" name="Preschool &amp; Daycare" sequence="46"/>
+    <menuitem id="menu_daycare" name="Preschool &amp; Daycare" sequence="46" web_icon="golok_preschool_daycare_management,static/description/icon.png"/>
     <menuitem id="menu_children" name="Children" parent="menu_daycare" sequence="10"/>
     <menuitem id="menu_child" name="Children" parent="menu_children" action="action_child" sequence="10"/>
     <menuitem id="menu_guardian" name="Guardians" parent="menu_children" action="action_guardian" sequence="20"/>

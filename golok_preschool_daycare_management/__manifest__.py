@@ -1,10 +1,11 @@
 {
     "name": "Preschool & Daycare Management System",
-    "summary": "Manage daycare enrolment, care plans, rooms and bookings",
+    "summary": "Manage enrolment, bookings, daily care, verified pickup and monthly invoicing",
     "version": "20.0.1.0.0",
     "category": "Education",
     "author": "Golok Technology",
     "support": "patelyash.gokul@gmail.com",
+    "images": ["static/description/banner.gif"],
     "license": "LGPL-3",
     "price": 99.0,
     "currency": "USD",
