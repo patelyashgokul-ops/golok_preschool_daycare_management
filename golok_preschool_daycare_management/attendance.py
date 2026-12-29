@@ -62,10 +62,12 @@ class Attendance(models.Model):
         })
 
     def _verify_handover(self, handover):
-        # Fail closed until the pickup workflow supplies verified evidence.
-        raise AccessError(_("Verified handover is required to close attendance."))
+        return (isinstance(handover, models.BaseModel) and handover._name == "daycare.handover"
+                and len(handover) == 1 and handover.attendance_id.id == self.id
+                and handover.verified_by.id == self.env.uid and handover.method
+                and handover.authorization_id._valid_for(self.child_id, handover.verified_at))
 
-    def _close_for_handover(self, handover):
+    def _close_for_handover(self, handover, timestamp=None):
         self.ensure_one()
         self.check_access("read")
         booking = self.booking_id
@@ -77,10 +79,11 @@ class Attendance(models.Model):
                 raise ValidationError(_("Attendance has already been closed."))
             if not self._verify_handover(handover):
                 raise AccessError(_("No verified handover was provided."))
-            now = fields.Datetime.now()
+            now = timestamp or fields.Datetime.now()
             if now < self.arrival:
                 raise ValidationError(_("Departure cannot precede arrival."))
             super(Attendance, self.sudo().with_context({})).write({"departure": now, "closed_by": self.env.uid})
+            booking._complete_visit()
             booking._refresh_presence()
 
 

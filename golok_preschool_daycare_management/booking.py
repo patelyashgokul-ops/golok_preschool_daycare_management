@@ -101,7 +101,7 @@ class Booking(models.Model):
 
     name = fields.Char(required=True, default="New", readonly=True, copy=False)
     state = fields.Selection([("draft", "Draft"), ("confirmed", "Confirmed"),
-                              ("cancelled", "Cancelled"), ("no_show", "No-show")],
+                              ("cancelled", "Cancelled"), ("no_show", "No-show"), ("completed", "Completed")],
                              default="draft", required=True, readonly=True, index=True, copy=False)
     child_id = fields.Many2one("daycare.child", required=True, ondelete="restrict", index=True)
     centre_id = fields.Many2one(related="child_id.centre_id", store=True, index=True)
@@ -356,6 +356,12 @@ class Booking(models.Model):
             previous.update(new_room_id=self.room_id.id, new_start=self.start_at,
                             new_end=self.end_at, new_amount=self.base_amount)
             self.env["daycare.booking.history"].sudo().with_context({}).create(previous)
+
+    def _complete_visit(self):
+        self.ensure_one()
+        if self.state != "confirmed" or not self.attendance_ids.departure:
+            raise ValidationError(_("Complete verified handover first."))
+        super().write({"state": "completed"})
 
     def _mark_generated(self, day):
         self.ensure_one()

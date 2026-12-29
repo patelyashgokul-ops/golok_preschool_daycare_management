@@ -28,4 +28,8 @@
     <menuitem id="menu_meals" name="Meal Plans" parent="menu_daily_care" action="action_meals" sequence="10"/>
     <menuitem id="menu_daily" name="Care Entries" parent="menu_daily_care" action="action_daily" sequence="20"/>
     <menuitem id="menu_ingredients" name="Ingredients" parent="menu_configuration" action="action_ingredients" sequence="55"/>
+    <menuitem id="menu_pickup" name="Pickup" parent="menu_daycare" sequence="30"/>
+    <menuitem id="menu_pickup_queue" name="Pickup Queue" parent="menu_pickup" action="action_pickup_queue" sequence="10" groups="golok_preschool_daycare_management.group_reception"/>
+    <menuitem id="menu_authorizations" name="Authorizations" parent="menu_pickup" action="action_authorizations" sequence="20"/>
+    <menuitem id="menu_handovers" name="Handover History" parent="menu_pickup" action="action_handovers" sequence="30"/>
 </odoo>

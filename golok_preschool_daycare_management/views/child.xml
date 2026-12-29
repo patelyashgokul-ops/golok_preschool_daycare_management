@@ -81,6 +81,7 @@
                                     <field name="relationship"/>
                                     <field name="is_primary"/>
                                     <field name="emergency"/>
+                  <field name="may_authorize"/>
                                 </list>
                             </field>
                             <group>
@@ -128,6 +129,7 @@
                 <field name="relationship"/>
                 <field name="is_primary"/>
                 <field name="emergency"/>
+                  <field name="may_authorize"/>
                 <button name="action_make_primary" type="object" string="Make Primary" invisible="is_primary or not active or not id"/>
                 <field name="active" column_invisible="True"/>
             </list>

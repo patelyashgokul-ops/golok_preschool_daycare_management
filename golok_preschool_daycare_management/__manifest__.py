@@ -22,6 +22,7 @@
         "views/booking.xml",
         "views/attendance.xml",
         "views/daily.xml",
+        "views/pickup.xml",
         "views/menus.xml",
     ],
     "demo": ["demo/masters.xml", "demo/plans.xml"],
