@@ -167,10 +167,12 @@ class Attachment(models.Model):
 
     @api.constrains("res_model", "res_id", "public", "access_token")
     def _check_daycare_configuration(self):
-        # Configuration has no document workflow. Do not allow files or public links here.
+        # Private files stay in protected columns, without shareable attachment links.
         for attachment in self:
             if attachment.res_model in {
                 "daycare.centre", "daycare.holiday", "daycare.age.group",
                 "daycare.activity.type", "daycare.meal.type",
+                "daycare.child", "daycare.guardian", "daycare.child.history",
+                "daycare.health", "daycare.dietary", "daycare.allergy",
             }:
-                raise ValidationError(_("Attachments are disabled for daycare configuration."))
+                raise ValidationError(_("Standalone attachments are disabled for this daycare record."))

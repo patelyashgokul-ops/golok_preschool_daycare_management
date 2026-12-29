@@ -1,5 +1,12 @@
 <odoo>
     <menuitem id="menu_daycare" name="Preschool &amp; Daycare" sequence="46"/>
+    <menuitem id="menu_children" name="Children" parent="menu_daycare" sequence="10"/>
+    <menuitem id="menu_child" name="Children" parent="menu_children" action="action_child" sequence="10"/>
+    <menuitem id="menu_guardian" name="Guardians" parent="menu_children" action="action_guardian" sequence="20"/>
+    <menuitem id="menu_care" name="Care Instructions" parent="menu_daycare" sequence="20"/>
+    <menuitem id="menu_allergy" name="Allergies" parent="menu_care" action="action_allergy" sequence="10"/>
+    <menuitem id="menu_dietary" name="Dietary Requirements" parent="menu_care" action="action_dietary" sequence="20"/>
+    <menuitem id="menu_health" name="Health" parent="menu_care" action="action_health" sequence="30"/>
     <menuitem id="menu_configuration" name="Configuration" parent="menu_daycare" sequence="90"/>
     <menuitem id="menu_centre" name="Centres" parent="menu_configuration" action="action_centre" sequence="10"/>
     <menuitem id="menu_holiday" name="Holidays" parent="menu_configuration" action="action_holiday" sequence="20"/>

@@ -25,3 +25,27 @@ meal_type_admin,Meal Types admin,daycare.meal.type,group_admin,cru,
 meal_type_manager,Meal Types manager,daycare.meal.type,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
 meal_type_reception,Meal Types reception,daycare.meal.type,group_reception,r,"[('centre_id.user_ids', 'in', [user.id])]"
 meal_type_caregiver,Meal Types caregiver,daycare.meal.type,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id])]"
+child_company,child company,daycare.child,,crud,"[('company_id', 'in', company_ids)]"
+child_admin,child admin,daycare.child,group_admin,cru,
+child_manager,child manager,daycare.child,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+child_reception,child reception,daycare.child,group_reception,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+child_caregiver,child caregiver,daycare.child,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id]), ('caregiver_ids', 'in', [user.id]), ('state', '=', 'active'), ('active', '=', True), ('centre_id.active', '=', True)]"
+guardian_company,guardian company,daycare.guardian,,crud,"[('company_id', 'in', company_ids)]"
+guardian_admin,guardian admin,daycare.guardian,group_admin,cru,
+guardian_manager,guardian manager,daycare.guardian,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+guardian_reception,guardian reception,daycare.guardian,group_reception,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+allergy_company,allergy company,daycare.allergy,,crud,"[('company_id', 'in', company_ids)]"
+allergy_admin,allergy admin,daycare.allergy,group_admin,cru,
+allergy_manager,allergy manager,daycare.allergy,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+allergy_caregiver,allergy caregiver,daycare.allergy,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id]), ('child_id.caregiver_ids', 'in', [user.id]), ('child_id.state', '=', 'active'), ('active', '=', True), ('centre_id.active', '=', True), ('child_id.active', '=', True)]"
+dietary_company,dietary company,daycare.dietary,,crud,"[('company_id', 'in', company_ids)]"
+dietary_admin,dietary admin,daycare.dietary,group_admin,cru,
+dietary_manager,dietary manager,daycare.dietary,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+dietary_caregiver,dietary caregiver,daycare.dietary,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id]), ('child_id.caregiver_ids', 'in', [user.id]), ('child_id.state', '=', 'active'), ('active', '=', True), ('centre_id.active', '=', True), ('child_id.active', '=', True)]"
+health_company,health company,daycare.health,,crud,"[('company_id', 'in', company_ids)]"
+health_admin,health admin,daycare.health,group_admin,cru,
+health_manager,health manager,daycare.health,group_manager,cru,"[('centre_id.user_ids', 'in', [user.id])]"
+health_caregiver,health caregiver,daycare.health,group_caregiver,r,"[('centre_id.user_ids', 'in', [user.id]), ('child_id.caregiver_ids', 'in', [user.id]), ('child_id.state', '=', 'active'), ('active', '=', True), ('centre_id.active', '=', True), ('child_id.active', '=', True)]"
+child_history_company,child.history company,daycare.child.history,,crud,"[('company_id', 'in', company_ids)]"
+child_history_admin,child.history admin,daycare.child.history,group_admin,r,
+child_history_manager,child.history manager,daycare.child.history,group_manager,r,"[('centre_id.user_ids', 'in', [user.id])]"

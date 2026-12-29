@@ -1,0 +1,194 @@
+<odoo>
+    <record id="view_child_list" model="ir.ui.view">
+        <field name="name">daycare.child.list</field>
+        <field name="model">daycare.child</field>
+        <field name="arch" type="xml">
+            <list delete="0" export_xlsx="0" decoration-muted="not active">
+                <field name="active" column_invisible="True"/>
+                <field name="registration"/>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="age_group_id"/>
+                <field name="centre_id"/>
+                <field name="admission_date"/>
+                <field name="care_alert"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_child_search" model="ir.ui.view">
+        <field name="name">daycare.child.search</field>
+        <field name="model">daycare.child</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('registration', 'ilike', self)]"/>
+                <field name="centre_id"/>
+                <field name="age_group_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="enrolled" string="Active" domain="[('state', '=', 'active')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_centre" string="Centre" context="{'group_by': 'centre_id'}"/>
+                    <filter name="by_age" string="Age Group" context="{'group_by': 'age_group_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_child_form" model="ir.ui.view">
+        <field name="name">daycare.child.form</field>
+        <field name="model">daycare.child</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                            groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager" invisible="state != 'draft' or not active"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="photo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <field name="registration" readonly="1" placeholder="New registration"/>
+                        <h1><field name="name" placeholder="Child's full name"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_reception" invisible="not care_alert">
+                        <field name="care_alert" invisible="1"/>
+                        Care instructions are on file. Check with the centre manager before providing care.
+                    </div>
+                    <group>
+                        <group string="Enrolment">
+                            <field name="centre_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="age_group_id" domain="[('centre_id', '=', centre_id)]" options="{'no_create': True}"/>
+                            <field name="admission_date"/>
+                        </group>
+                        <group string="Child Details">
+                            <field name="birth_date"/>
+                            <field name="age"/>
+                            <field name="document" widget="binary"/>
+                            <field name="caregiver_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Family" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager,golok_preschool_daycare_management.group_reception">
+                            <p>Choose one primary guardian and a billing contact from the linked guardians. Neither selection grants pickup permission.</p>
+                            <field name="guardian_ids">
+                                <list editable="bottom" delete="0">
+                                    <field name="partner_id"/>
+                                    <field name="relationship"/>
+                                    <field name="is_primary"/>
+                                    <field name="emergency"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="billing_partner_id" options="{'no_create': True}"/>
+                                <field name="sibling_id" domain="[('centre_id', '=', centre_id), ('id', '!=', id)]" options="{'no_create': True}"/>
+                                <field name="sibling_ids" readonly="1" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Restricted Care" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager">
+                            <p>Only the instruction is shared with assigned caregivers. Keep sensitive background information in Private Notes.</p>
+                            <separator string="Allergies"/>
+                            <field name="allergy_ids"><list editable="bottom" delete="0"><field name="instruction"/><field name="notes"/></list></field>
+                            <separator string="Dietary Requirements"/>
+                            <field name="dietary_ids"><list editable="bottom" delete="0"><field name="instruction"/><field name="notes"/></list></field>
+                            <separator string="Health"/>
+                            <field name="health_ids"><list editable="bottom" delete="0"><field name="instruction"/><field name="notes"/></list></field>
+                        </page>
+                        <page string="History" groups="golok_preschool_daycare_management.group_admin,golok_preschool_daycare_management.group_manager">
+                            <field name="history_ids" readonly="1">
+                                <list create="0" delete="0" edit="0" export_xlsx="0">
+                                    <field name="create_date"/>
+                                    <field name="actor_id"/>
+                                    <field name="event"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_child" model="ir.actions.act_window">
+        <field name="name">Children</field>
+        <field name="res_model">daycare.child</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_guardian_list" model="ir.ui.view">
+        <field name="name">daycare.guardian.list</field>
+        <field name="model">daycare.guardian</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" delete="0" export_xlsx="0">
+                <field name="child_id" readonly="id" options="{'no_create': True}"/>
+                <field name="centre_id" readonly="1"/>
+                <field name="partner_id"/>
+                <field name="relationship"/>
+                <field name="is_primary"/>
+                <field name="emergency"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_guardian" model="ir.actions.act_window">
+        <field name="name">Guardians</field>
+        <field name="res_model">daycare.guardian</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_allergy_list" model="ir.ui.view">
+        <field name="name">daycare.allergy.list</field>
+        <field name="model">daycare.allergy</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" delete="0" export_xlsx="0">
+                <field name="child_id" readonly="id" options="{'no_create': True}"/>
+                <field name="centre_id" readonly="1"/>
+                <field name="instruction"/>
+                <field name="notes"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_allergy" model="ir.actions.act_window">
+        <field name="name">Allergies</field>
+        <field name="res_model">daycare.allergy</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_dietary_list" model="ir.ui.view">
+        <field name="name">daycare.dietary.list</field>
+        <field name="model">daycare.dietary</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" delete="0" export_xlsx="0">
+                <field name="child_id" readonly="id" options="{'no_create': True}"/>
+                <field name="centre_id" readonly="1"/>
+                <field name="instruction"/>
+                <field name="notes"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_dietary" model="ir.actions.act_window">
+        <field name="name">Dietary Requirements</field>
+        <field name="res_model">daycare.dietary</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_health_list" model="ir.ui.view">
+        <field name="name">daycare.health.list</field>
+        <field name="model">daycare.health</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" delete="0" export_xlsx="0">
+                <field name="child_id" readonly="id" options="{'no_create': True}"/>
+                <field name="centre_id" readonly="1"/>
+                <field name="instruction"/>
+                <field name="notes"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_health" model="ir.actions.act_window">
+        <field name="name">Health Instructions</field>
+        <field name="res_model">daycare.health</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
