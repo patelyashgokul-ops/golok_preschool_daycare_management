@@ -11,8 +11,8 @@ class DaycareDashboard extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = proxy({ data: null, busy: true, error: "", centre: false, room: false, start: "", end: "" });
-        this.icons = { children: "group", bookings: "calendar_month", attendance: "schedule", pickup: "check_circle",
-            places: "meeting_room", extra: "hourglass_empty", posted: "receipt_long" };
+        this.icons = { children: "group", bookings: "calendar_today", attendance: "schedule", pickup: "check_circle",
+            places: "business", extra: "hourglass_empty", posted: "receipt_long" };
         onMounted(() => {
             this.refresh();
             this.timer = setInterval(() => {
@@ -63,3 +63,4 @@ class DaycareDashboard extends Component {
     }
 }
 registry.category("actions").add("golok_daycare_dashboard", DaycareDashboard);
+
