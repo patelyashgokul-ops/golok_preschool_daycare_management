@@ -227,9 +227,16 @@ class Booking(models.Model):
         rows = self.sudo().search(domain + [
             ("state", "=", "confirmed"), ("id", "not in", list(exclude_ids)),
             ("attendance_state", "!=", "completed"),
-            ("start_at", "<", end), ("end_at", ">", start),
+            ("start_at", "<", end), ("approved_end", ">", start),
         ])
-        spans = {b.id: ((b.room_since or b.start_at) if by_room else b.start_at, b.end_at) for b in rows}
+        spans = {b.id: ((b.room_since or b.start_at) if by_room else b.start_at, b.approved_end) for b in rows}
+        completed = self.sudo().search(domain + [
+            ("attendance_state", "=", "completed"), ("id", "not in", list(exclude_ids)),
+            ("arrival", "<", end), ("departure", ">", start),
+        ])
+        for booking in completed:
+            spans[booking.id] = (max(booking.arrival, booking.room_since or booking.arrival)
+                                 if by_room else booking.arrival, booking.departure)
         now = fields.Datetime.now()
         for key, arrived, planned_end in presence:
             if key in exclude_ids:
@@ -369,7 +376,7 @@ class Child(models.Model):
             if self.env["daycare.booking"].sudo().search_count([
                 ("child_id", "in", self.ids), ("state", "=", "confirmed"),
                 ("attendance_state", "!=", "completed"),
-                ("end_at", ">", fields.Datetime.now()),
+                ("approved_end", ">", fields.Datetime.now()),
             ], limit=1):
                 raise ValidationError(_("Resolve current and future bookings before archiving or changing age group."))
         return super().write(vals)
@@ -391,7 +398,8 @@ class Assignment(models.Model):
             self.check_access("write")
             serialize_rows(self)
             domain = [("assignment_id", "in", self.ids), ("state", "=", "confirmed"),
-                      ("end_at", ">", fields.Datetime.now())]
+                      ("attendance_state", "!=", "completed"), "|", ("attendance_state", "=", "in_care"),
+                      ("approved_end", ">", fields.Datetime.now())]
             if vals.get("active", True) and vals.get("date_end"):
                 domain.append(("care_date", ">", vals["date_end"]))
             if self.env["daycare.booking"].sudo().search_count(domain, limit=1):

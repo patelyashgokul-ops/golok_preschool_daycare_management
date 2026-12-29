@@ -77,6 +77,9 @@ class TestAttendance(TransactionCase):
         with self.assertRaises(ValidationError):
             future.action_check_in()
         self.assertNotIn(future, self.bookings.search([("centre_today", "=", True)]))
+        expired = self.reserve(1, hours=1, start=START - timedelta(hours=1))
+        with self.assertRaises(ValidationError):
+            expired.action_check_in()
         first = self.reserve(hours=1)
         second = self.reserve(start=START + timedelta(hours=1), hours=2)
         with self.assertRaises(AccessError):
@@ -88,6 +91,11 @@ class TestAttendance(TransactionCase):
                 second.action_check_in()
             self.assertTrue(first.late_pickup)
             self.assertEqual(self.visits.search_count([]), 1)
+            with self.assertRaises(ValidationError):
+                self.assignments[0].action_archive()
+        with freeze_time("2026-12-29 08:00:00"):
+            with self.assertRaises(ValidationError):
+                first.child_id.with_user(self.manager).action_archive()
         with freeze_time("2026-12-30 03:30:00"):
             self.assertIn(first, self.bookings.search(["|", ("centre_today", "=", True),
                                                        ("attendance_state", "=", "in_care")]))
