@@ -25,7 +25,7 @@
         input, select { background: white; color: #142D4C; width: 100%; min-width: 0; margin-top: 6px;
             border: 1px solid #cdd6df; font-weight: 400; border-radius: 7px; height: 42px; padding: 0 10px; }
     }
-    .gd_grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(248px,100%),1fr)); gap: 18px; margin-top: 18px; }
+    .gd_grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(248px,1fr)); gap: 18px; margin-top: 18px; }
     .gd_card {
         display: flex; flex-direction: column; text-align: left; padding: 22px; border-radius: 14px;
         border: 1px solid #e4e1d7; background: white; box-shadow: 0 4px 10px #142d4c08;
@@ -41,9 +41,10 @@
         fieldset { gap: 10px; }
         fieldset label { flex-basis: 42%; }
         fieldset label:nth-child(2) { flex-basis: 100%; }
-        .gd_grid { gap: 10px; }
+        .gd_grid { gap: 10px; grid-template-columns: 1fr; }
         .gd_card { padding: 14px 18px; }
         .gd_card strong { margin: 4px 0; }
         .gd_refresh { padding: 10px 8px; }
     }
 }
+
