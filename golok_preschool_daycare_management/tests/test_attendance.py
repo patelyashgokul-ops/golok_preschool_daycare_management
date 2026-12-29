@@ -62,11 +62,15 @@ class TestAttendance(TransactionCase):
         with self.assertRaises(AccessError):
             visit._close_for_handover(None)
         with self.assertRaises(AccessError):
+            visit.with_context(verified=True, handover_id=123)._close_for_handover(True)
+        with self.assertRaises(AccessError):
             booking.write({"attendance_state": "completed"})
         for role in ("accountant", "caregiver"):
             with self.assertRaises(AccessError):
                 visit.with_user(self.users[role]).read(["arrival"])
         self.assertFalse(visit.departure)
+        self.assertIn(booking, self.bookings.search([("attendance_state", "=", "in_care")]))
+        self.assertNotIn(booking, self.bookings.search([("attendance_state", "=", "expected")]))
 
     @freeze_time("2026-12-29 03:30:00")
     def test_t46_invalid_and_duplicate(self):
@@ -86,6 +90,8 @@ class TestAttendance(TransactionCase):
             first.with_user(self.manager).action_check_in()
         first.action_check_in()
         self.assertFalse(first.late_arrival)
+        with self.assertRaises(ValidationError):
+            second.action_check_in()
         with freeze_time("2026-12-29 04:40:00"):
             with self.assertRaisesRegex(ValidationError, "already in care"):
                 second.action_check_in()
@@ -114,6 +120,7 @@ class TestAttendance(TransactionCase):
         self.reserve(1, room=full)
         booking = self.reserve(hours=1)
         booking.action_check_in()
+        next_child = self.reserve(2, room=target, start=START + timedelta(hours=1), hours=2)
         with freeze_time("2026-12-29 04:00:00"):
             with self.assertRaisesRegex(ValidationError, "capacity"):
                 self.transfer(booking, full)
@@ -126,7 +133,10 @@ class TestAttendance(TransactionCase):
             self.assertEqual(target.reserved_now, 1)
         with freeze_time("2026-12-29 05:00:00"):
             self.assertTrue(booking.late_pickup)
-            later = self.reserve(2, hours=1, start=START + timedelta(hours=2), room=target, confirm=False)
+            with self.assertRaisesRegex(ValidationError, "capacity"):
+                next_child.action_check_in()
+            self.assertTrue(target.conflict)
+            later = self.reserve(2, hours=1, start=START + timedelta(hours=3), room=target, confirm=False)
             with self.assertRaisesRegex(ValidationError, "capacity"):
                 later.with_user(self.manager).action_confirm()
             with self.assertRaises(ValidationError):
@@ -138,6 +148,9 @@ class TestAttendance(TransactionCase):
             later.with_user(self.manager).action_confirm()
             self.assertEqual(target.present_now, 0)
             self.assertEqual(self.room.present_now, 1)
+            next_child.action_check_in()
+            self.assertEqual(target.present_now, 1)
+            self.assertFalse(target.conflict)
 
     @freeze_time("2026-12-29 03:30:00")
     def test_internal_close_fixture(self):
