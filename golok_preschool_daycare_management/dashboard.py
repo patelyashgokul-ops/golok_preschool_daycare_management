@@ -9,17 +9,6 @@ from .child import PREFIX
 from .billing import month_bounds
 
 
-class Room(models.Model):
-    _inherit = "daycare.room"
-
-    available_now = fields.Integer(compute="_compute_available_now", string="Available Now")
-
-    @api.depends("capacity", "reserved_now")
-    def _compute_available_now(self):
-        for room in self:
-            room.available_now = max(0, room.capacity - room.reserved_now)
-
-
 class Centre(models.Model):
     _inherit = "daycare.centre"
 
@@ -76,6 +65,7 @@ class Centre(models.Model):
         if operations or care:
             room_domain = base + [("active", "=", True)] + ([("id", "=", room_id)] if room_id else [])
             selected = rooms.filtered(lambda r: not room_id or r.id == room_id)
+            selected.invalidate_recordset(["available_now", "reserved_now", "present_now", "conflict"])
             add("places", "Available places", "daycare.room", room_domain, "Live · after reservations",
                 sum(selected.mapped("available_now")), "occupancy_list")
         if operations:

@@ -149,7 +149,7 @@ class Booking(models.Model):
         return today if operator == "in" else ~today
 
     def _refresh_presence(self):
-        self.room_id.invalidate_recordset(["reserved_now", "present_now", "conflict"])
+        self.room_id.invalidate_recordset(["reserved_now", "present_now", "available_now", "conflict"])
         self.invalidate_recordset(["late_pickup"])
 
     def action_check_in(self):

@@ -45,6 +45,7 @@ class Room(models.Model):
     age_group_id = fields.Many2one("daycare.age.group", required=True, ondelete="restrict")
     caregiver_id = fields.Many2one("res.users", required=True, ondelete="restrict",
                                    check_company=True, string="Assigned Caregiver")
+    available_now = fields.Integer(compute="_compute_load", string="Available Now")
     reserved_now = fields.Integer(compute="_compute_load", string="Reserved Now")
     present_now = fields.Integer(compute="_compute_load", string="In Care")
     conflict = fields.Boolean(compute="_compute_load", string="Capacity Conflict")
@@ -89,6 +90,7 @@ class Room(models.Model):
         for room in self:
             stays = self.env["daycare.booking"]._room_intervals(room, now, datetime.max) if room.id else []
             room.reserved_now = sum(start <= now < end for start, end in stays)
+            room.available_now = max(0, room.capacity - room.reserved_now)
             room.present_now = len(self.env["daycare.booking"]._open_presence(room=room)) if room.id else 0
             room.conflict = peak_occupancy(stays) > room.capacity
 
@@ -352,7 +354,7 @@ class Booking(models.Model):
                 else:
                     self._check_availability()
                 (self.room_id | self.env["daycare.room"].browse(previous["old_room_id"])).invalidate_recordset(
-                    ["reserved_now", "present_now", "conflict"])
+                    ["reserved_now", "present_now", "available_now", "conflict"])
             previous.update(new_room_id=self.room_id.id, new_start=self.start_at,
                             new_end=self.end_at, new_amount=self.base_amount)
             self.env["daycare.booking.history"].sudo().with_context({}).create(previous)
