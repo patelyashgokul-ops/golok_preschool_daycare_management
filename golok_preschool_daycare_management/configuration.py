@@ -1,7 +1,7 @@
 from zoneinfo import available_timezones
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 ADMIN = "golok_preschool_daycare_management.group_admin"
@@ -52,10 +52,20 @@ class Centre(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("journal_id") or self.env.context.get("default_journal_id"):
+                self._check_journal_permission()
         return super().create([dict(vals, code=self._clean_code(vals.get("code"))) for vals in vals_list])
+
+    def _check_journal_permission(self):
+        if not (self.env.su or self.env.user.has_group("account.group_account_invoice")
+                or self.env.user.has_group("account.group_account_readonly")):
+            raise AccessError(_("Native accounting access is required to change the sales journal."))
 
     def write(self, vals):
         self.check_access("write")
+        if "journal_id" in vals:
+            self._check_journal_permission()
         if "company_id" in vals and any(c.company_id.id != vals["company_id"] for c in self):
             raise ValidationError(_("Archive the centre instead of transferring its company."))
         if "code" in vals:
