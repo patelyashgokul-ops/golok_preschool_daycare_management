@@ -189,7 +189,10 @@ class PlanAssignment(models.Model):
                 if (not child.active or not child.centre_id.active or not assignment.plan_id.active
                         or child.billing_partner_id != assignment.billing_partner_id):
                     raise ValidationError(_("Check the child, plan and payer before restoring the assignment."))
-        return super().write(vals)
+        result = super().write(vals)
+        # Apply the range change before a replacement is inserted in this transaction.
+        self.flush_recordset(["active", "date_end"])
+        return result
 
     def _is_working_day(self, day):
         """Resolve a centre-local date against live weekday and holiday settings."""
