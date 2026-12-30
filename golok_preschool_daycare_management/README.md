@@ -2,7 +2,7 @@
 
 Golok Technology · Odoo 20 Community · 20.0.1.0.0 · USD 99 · LGPL-3
 
-**Release candidate for evaluation.** The acceptance criterion for T90 is pending. Production approval remains open.
+**Release 20.0.1.0.0** · 30 December 2026 · [Validation and limitations](doc/TEST_SUMMARY.md)
 
 One add-on connects enrolment, guardian permissions, room capacity, attendance, daily care, verified handover and monthly billing. Staff use the Odoo backend. There is no parent portal, overnight care, automatic proration or third-party integration.
 

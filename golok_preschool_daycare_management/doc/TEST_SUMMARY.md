@@ -1,6 +1,6 @@
-# Candidate test summary · 20.0.1.0.0
+# Release test summary · 20.0.1.0.0
 
-On 29 December 2026 the Odoo 20 Community evaluation used a disposable database and synthetic records. Of 100 acceptance IDs, 99 passed, none failed and one was blocked. T90 has no defined acceptance criterion. Production approval remains pending.
+Odoo 20 Community validation on 29–30 December 2026 used disposable databases and synthetic records. All 100 acceptance IDs passed across the regression and release runs. The final check covered five roles plus a manager without billing permissions.
 
 | Check | Result |
 |---|---|
@@ -14,4 +14,17 @@ On 29 December 2026 the Odoo 20 Community evaluation used a disposable database 
 
 The counts above overlap. Browser and transaction checks supplement the module methods. During additional screenshot capture, simultaneous first sessions for one demo user triggered a native OdooBot chat conflict and a session error. The affected child and guardian screens passed in fresh sessions. Simultaneous first login remains a host-level caveat.
 
-The installer and updater ran against the workspace module. The distribution archive was checked by file comparison. Validation excludes migrations from earlier releases, physical phones and production data.
+## Report and invoice access
+
+Each user attempted to render four confidential reports for the same child and read the posted invoice. A denial required an access error. The permitted invoice reads returned INR 8,150 total and INR 3,150 outstanding.
+
+| Account | Registration, attendance, pickup and daily summary | Native invoice |
+|---|---|---|
+| Daycare Admin | Allowed | Denied |
+| Centre Manager with daycare accounting and native invoice rights | Allowed | Allowed |
+| Receptionist | Denied | Denied |
+| Caregiver | Denied | Denied |
+| Accountant with native invoice rights | Denied | Allowed |
+| Centre Manager without billing rights | Allowed | Denied |
+
+Validation excludes migrations from earlier releases, physical phones and production data.
