@@ -1,49 +1,433 @@
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<section class="container" style="overflow-wrap:anywhere;font-family:Arial,sans-serif;color:#112b48;max-width:1180px;margin:auto">
-<div style="background:#112b48;color:#fff8e8;padding:36px;border-radius:20px">
-<img src="icon.png" width="80" height="80" alt="Golok daycare house"/>
-<p style="color:#ebc16d;margin-top:16px;letter-spacing:2px">GOLOK TECHNOLOGY &nbsp; / &nbsp; ODOO 20 COMMUNITY</p>
-<h1 style="font-size:clamp(26px,4vw,38px);font-weight:700;color:#fff8e8">Preschool &amp; Daycare Management System</h1>
-<p style="font-size:20px">Follow a child’s day from a reserved place to a verified pickup and a family invoice.</p>
-<p>USD 99 &nbsp; · &nbsp; Version 20.0.1.0.0</p>
-<img src="banner.gif" alt="Preschool and daycare animation showing visit booking, meal records and verified pickup" style="width:100%;border-radius:10px"/>
+<!-- Golok Technology | Odoo Apps description -->
+<div id="golok-preschool-daycare" style="overflow-wrap:anywhere;color:#596477;background-color:#FFFFFF;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:1.6;">
+  <section aria-label="Product overview" style="background-color:#0C192A;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="row align-items-center" style="margin:0;">
+        <div class="col-12 col-lg-5" style="padding:0 12px 24px;">
+          <p style="margin:0 0 28px;color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:2px;"><span style="padding-bottom:8px;border-bottom:2px solid #D5A85F;">GOLOK TECHNOLOGY</span></p>
+          <p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;">PRESCHOOL &amp; DAYCARE</p>
+          <h1 style="margin:0 0 16px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.3vw,58px);font-weight:400;line-height:1.03;">Preschool &amp; Daycare Management System</h1>
+          <p style="margin:0 0 14px;color:#FFFFFF;font-size:19px;line-height:1.4;"><strong>Who is here today, and who can take each child home?</strong></p>
+          <p style="margin:0 0 14px;max-width:430px;">Check room availability, record meals and naps, and verify pickup in Odoo. When a visit runs late, carry the approved extra time into the monthly invoice.</p>
+          <p style="margin:20px 0 0;">
+            <a class="d-inline-block" href="mailto:patelyash.gokul@gmail.com?subject=Preschool%20%26%20Daycare%20Management%20System%20-%20Demo%20Request" style="padding:10px 16px;color:#E4B875;background-color:#10263E;border:1px solid #D5A85F;border-radius:6px;font-size:14px;font-weight:700;text-decoration:underline;">Request a Demo</a>
+          </p>
+          <p style="margin:20px 0 0;font-size:11px;font-weight:700;letter-spacing:1px;color:#E4B875;"><span class="d-inline-block mr-2 mb-2" style="padding:5px 8px;border:1px solid #4A5360;border-radius:4px;">DAILY CARE</span> <span class="d-inline-block mb-2" style="padding:5px 8px;border:1px solid #4A5360;border-radius:4px;">VERIFIED PICKUP</span></p>
+        </div><div class="col-12 col-lg-7" style="padding:0 10px 20px;">
+          <figure style="margin:0;padding:clamp(10px,2vw,22px);background-color:#10263E;border:1px solid #3B4B60;border-radius:14px;">
+            <p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;">A DAY AT LITTLE STARS / ODOO 20</p>
+            <img class="img-fluid d-block" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="banner.gif" alt="Book visits, record meals and verify pickup in Preschool &amp; Daycare Management System">
+            <figcaption style="margin-top:14px;padding-top:12px;border-top:1px solid #3B4B60;font-size:14px;color:#D2DBE5;"><strong style="color:#FFFFFF;">From arrival to pickup</strong> &middot; Follow Aarav through a day in Sunshine Room.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div style="margin:22px 10px 0;border-top:1px solid #455263;">
+        <div class="row" style="margin:0;">
+          <div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">01</span> BOOK</div>
+          <div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">02</span> CARE</div>
+          <div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">03</span> VERIFY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="The challenge" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">THE CHALLENGE</p>
+      <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">A change at pickup affects the whole day.</h2>
+      <p style="margin:0 0 14px;max-width:650px;font-size:18px;margin-bottom:27px;">A family asks for one more hour of care. Reception needs a free place, the caregiver needs a new pickup time and billing needs the approved charge.</p>
+      <div class="row " style="margin:0;">
+        <div class="col-12 col-md-6" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FBF0ED;border:1px solid #E7C9C4;border-radius:12px;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">When records are separate</h3>
+            <ul style="margin:0;padding-left:21px;">
+              <li style="margin-bottom:7px;">A room can look available while a child is still in care.</li>
+              <li style="margin-bottom:7px;">A new pickup arrangement may stay in a message.</li>
+              <li style="margin-bottom:7px;">The next caregiver may miss a meal or nap update.</li>
+              <li style="margin-bottom:7px;">Accounts staff have to match extra hours to visits.</li>
+            </ul>
+          </div>
+        </div><div class="col-12 col-md-6" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#EAF4EE;border:1px solid #C5DECF;border-radius:12px;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">With a shared visit record</h3>
+            <ul style="margin:0;padding-left:21px;">
+              <li style="margin-bottom:7px;">Check capacity for the requested time.</li>
+              <li style="margin-bottom:7px;">Verify the collector against current permissions.</li>
+              <li style="margin-bottom:7px;">Review care entries for the child and date.</li>
+              <li style="margin-bottom:7px;">Trace the extra charge back to the approved request.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Features" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">BUILT FOR PRESCHOOLS AND DAYCARE CENTRES</p>
+      <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">What each team needs to know.</h2>
+      <div class="row " style="margin:0;">
+        <div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">01</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Children and guardians</h3>
+            <p style="margin:0;">Link family contacts, billing details and pickup permissions to each child. Keep health instructions in restricted records.</p>
+          </div>
+        </div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">02</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Care plans and rooms</h3>
+            <p style="margin:0;">Assign hourly, half-day, full-day or monthly full-day care. Check the room limit before confirming a place.</p>
+          </div>
+        </div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">03</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Attendance and extra time</h3>
+            <p style="margin:0;">See who is in care. Review extension requests against room capacity and keep a record of the decision.</p>
+          </div>
+        </div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">04</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Meals, naps and activities</h3>
+            <p style="margin:0;">Plan lunch, record how much a child ate and log nap times, activities and incidents for the day.</p>
+          </div>
+        </div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">05</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Authorized pickup</h3>
+            <p style="margin:0;">Check the collector&#8217;s identity and permission at handover. A revoked authorization blocks completion.</p>
+          </div>
+        </div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+          <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+            <p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;"><span style="display:inline-block;line-height:1.3;letter-spacing:1px;border-bottom:2px solid #D5A85F;padding-bottom:5px;">06</span></p>
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Monthly billing</h3>
+            <p style="margin:0;">Review eligible charges, create draft invoices and use Odoo payments to reconcile the family&#8217;s balance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Product experience" style="background-color:#0C192A;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;">THE PRODUCT EXPERIENCE</p>
+      <h2 style="margin:0 0 22px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">A day in Sunshine Room.</h2>
+      <p style="margin:0 0 14px;margin-bottom:24px;">These Odoo screens use fictional records from Little Stars. Staff see different records according to their role, company and centre. The overview shown here includes billing access.</p>
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/manager_dashboard.png" alt="Start with the centre overview in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Start with the centre overview</h3>
+          <p style="margin:0;">Check live attendance, available places and pending extensions. Open a figure to see the records behind it.</p>
+        </figcaption>
+      </figure>
+<div class="row" style="margin:20px 0 0;">
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/children.png" alt="Find a child in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Find a child</h3>
+          <p style="margin:0;">Use the child cards to find Aarav Patel and check his enrolment status.</p>
+        </figcaption>
+      </figure>
 </div>
-<div style="padding:32px">
-<h2>Built For</h2>
-<p>Preschools and daytime care centres where receptionists, caregivers, managers and accountants share responsibility for the same visit. Staff see records according to role, company, centre and caregiver assignments.</p>
-<h2>One day at Little Stars</h2>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:20px">
-<div style="flex:1 1 240px"><h3>09:00 · Arrival</h3><p>Reception checks Aarav Patel into Sunshine Room. His booking reserves a place until 17:00.</p></div>
-<div style="flex:1 1 240px"><h3>12:00 · Lunch</h3><p>His caregiver logs rice and vegetables, a 90-minute nap and outdoor play. A manager approves one extra hour.</p></div>
-<div style="flex:1 1 240px"><h3>18:00 · Pickup</h3><p>Reception verifies Rohan Patel’s identity and permission. Handover closes nine hours of attendance.</p></div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/profile.png" alt="Review the child profile in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review the child profile</h3>
+          <p style="margin:0;">Check the centre, age group and linked contacts before booking.</p>
+        </figcaption>
+      </figure>
 </div>
-<div style="background:#fff8e8;border-left:5px solid #dfb55e;padding:20px"><h3>₹8,150 invoiced &nbsp; · &nbsp; ₹3,150 outstanding</h3>
-<p>Priya’s tax-free example includes ₹8,000 monthly care and ₹150 extra care. Odoo matches a ₹5,000 payment against the posted invoice.</p></div>
-<h2 style="margin-top:36px">Verified features in Odoo</h2>
-<p>These screens use synthetic records. Mobile views were captured in Chromium emulation. The plan list shows a later rate change. Aarav’s assignment retains the original price.</p>
-<div style="margin:30px 0"><h3 style="font-weight:600">01 &nbsp; Centre overview</h3><p>Review live attendance, open places and outstanding balances.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/manager_dashboard.png" alt="Centre overview in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">02 &nbsp; Children</h3><p>Find an enrolled child in the kanban view.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/children.png" alt="Children in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">03 &nbsp; Child profile</h3><p>Check the assigned centre, caregivers and linked family records.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/profile.png" alt="Child profile in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">04 &nbsp; Guardians</h3><p>Review each child’s family contacts.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/guardian.png" alt="Guardians in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">05 &nbsp; Care plans</h3><p>Compare hourly, half-day, full-day and monthly plans.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/plan.png" alt="Care plans in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">06 &nbsp; Rooms</h3><p>Check capacity and assigned caregivers.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/room.png" alt="Rooms in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">07 &nbsp; Booking calendar</h3><p>See scheduled visits by day and time.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/calendar.png" alt="Booking calendar in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">08 &nbsp; Bookings</h3><p>Follow each reservation from confirmation to completion.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/booking.png" alt="Bookings in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">09 &nbsp; Attendance</h3><p>Compare open visits and completed care time.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/manager_visits.png" alt="Attendance in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">10 &nbsp; Extra care</h3><p>Distinguish pending requests from approved extensions.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/extra.png" alt="Extra care in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">11 &nbsp; Meal plans</h3><p>Review lunch and the planned serving time.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/meals.png" alt="Meal plans in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">12 &nbsp; Daily care on mobile</h3><p>Check meals, naps and activities from the caregiver view.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:390px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/caregiver_daily.png" alt="Daily care on mobile in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">13 &nbsp; Pickup permissions</h3><p>Check who is authorized to collect a child.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/authorizations.png" alt="Pickup permissions in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">14 &nbsp; Handover history</h3><p>Confirm the collector and the recorded departure.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/handovers.png" alt="Handover history in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">15 &nbsp; Billing sources</h3><p>Review monthly and extra-care charges.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/charge.png" alt="Billing sources in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">16 &nbsp; Native invoice</h3><p>Inspect invoice lines and the remaining balance.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/invoices.png" alt="Native invoice in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">17 &nbsp; Monthly report</h3><p>Compare monthly care and approved extra time in one pivot.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:1080px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/manager_monthly.png" alt="Monthly report in Odoo"/></div>
-<div style="margin:30px 0"><h3 style="font-weight:600">18 &nbsp; Mobile pickup queue</h3><p>Find the next child awaiting verified pickup.</p><img loading="lazy" class="img-fluid" style="display:block;width:100%;max-width:390px;margin:auto;border:1px solid #dbe2e9;border-radius:12px" src="screens/reception_pickup_queue.png" alt="Mobile pickup queue in Odoo"/></div>
-<h2>FAQ</h2>
-<h4>Who can see health information?</h4><p>Restricted care instructions use dedicated access controls. Assign each staff member only the roles and records needed for their work.</p>
-<h4>Can two staff members bill the same charge?</h4><p>Invoice creation reserves eligible sources. Concurrent tests produced a single draft for the same charge.</p>
-<h4>What are the limitations?</h4><p>Daytime care only. Parent portals, overnight visits, automatic proration and third-party integrations are outside this module. Payments use your Odoo journals and reconciliation settings.</p>
-<h2>Installation and upgrade</h2>
-<p>Back up the database and filestore. Extract the module into your configured add-ons directory, restart Odoo, update the Apps list and activate the application. Dependencies include base, contacts, mail, hr, account and web. For an upgrade, replace the existing folder under the same name on a staging copy, restart, choose Upgrade and compare records and balances. English and Gujarati guides are included.</p>
-<a style="display:inline-block;background:#112b48;color:#fff8e8;padding:14px 26px;border-radius:8px;text-decoration:none" href="mailto:patelyash.gokul@gmail.com?subject=Preschool%20%26%20Daycare%20Management%20System%20-%20Demo%20Request">Request a Demo</a>
-</div></section>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/guardian.png" alt="Identify the right contact in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Identify the right contact</h3>
+          <p style="margin:0;">See which guardian can authorize a collector and who receives the bill.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/plan.png" alt="Compare care plans in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Compare care plans</h3>
+          <p style="margin:0;">Aarav kept his assigned INR 8,000 monthly rate when the plan changed to INR 9,000.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/room.png" alt="Review room capacity in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review room capacity</h3>
+          <p style="margin:0;">Sunshine Room has 12 places. The second room has two.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/calendar.png" alt="Plan the week in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Plan the week</h3>
+          <p style="margin:0;">Check scheduled visits on the booking calendar.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/booking.png" alt="Confirm the visit in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Confirm the visit</h3>
+          <p style="margin:0;">Aarav has a place from 09:00 to 17:00 on 29 December.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/manager_visits.png" alt="Review attendance in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review attendance</h3>
+          <p style="margin:0;">See open visits alongside completed visits and the actual minutes of care.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/extra.png" alt="Review an extension in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review an extension</h3>
+          <p style="margin:0;">Compare a pending request with the approved hour for Aarav.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/meals.png" alt="Plan lunch in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Plan lunch</h3>
+          <p style="margin:0;">Review the meal, ingredients and serving time for Sunshine Room.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border-radius:6px;" src="screens/caregiver_daily.png" alt="Record care on mobile in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Record care on mobile</h3>
+          <p style="margin:0;">Review drawing, lunch, a 90-minute nap and the caregiver&#8217;s note.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border-radius:6px;" src="screens/reception_pickup_queue.png" alt="Open the pickup queue in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Open the pickup queue</h3>
+          <p style="margin:0;">Reception can start verification for a child who is still in care.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/authorizations.png" alt="Check current permission in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Check current permission</h3>
+          <p style="margin:0;">Review the collector, relationship and validity dates before handover.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/handovers.png" alt="Review the handover in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review the handover</h3>
+          <p style="margin:0;">Confirm who collected Aarav and when the visit closed.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/charge.png" alt="Trace both charges in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Trace both charges</h3>
+          <p style="margin:0;">Review the monthly fee and approved extra hour as separate billing sources.</p>
+        </figcaption>
+      </figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/manager_monthly.png" alt="Review monthly billing in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Review monthly billing</h3>
+          <p style="margin:0;">Compare the monthly plan and extra care in the December pivot.</p>
+        </figcaption>
+      </figure>
+</div>
+</div>
+      <figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+        <img class="img-fluid d-block" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:6px;" src="screens/invoices.png" alt="Check the payment against the invoice in Odoo">
+        <figcaption style="padding:15px 6px 1px;">
+          <h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;">Check the payment against the invoice</h3>
+          <p style="margin:0;">Priya Patel&#8217;s invoice shows INR 8,150 billed, INR 5,000 paid and INR 3,150 still due.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  
+  <section aria-label="How it works" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">SIMPLICITY BY DESIGN</p>
+      <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">From the first booking to the monthly bill.</h2>
+      <div style="margin-top:28px;border-top:1px solid #CBB18A;padding-top:20px;">
+        <div class="row " style="margin:0;">
+          <div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+            <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+              <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">STEP 01</p>
+              <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Enrol the child</h3>
+              <p style="margin:0;">Add the guardian, billing contact and caregiver. Assign the care plan and record pickup permissions.</p>
+            </div>
+          </div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+            <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+              <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">STEP 02</p>
+              <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Reserve a place</h3>
+              <p style="margin:0;">Choose a room and time. Confirm the booking and check the child in on arrival.</p>
+            </div>
+          </div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+            <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+              <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">STEP 03</p>
+              <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Record the day</h3>
+              <p style="margin:0;">Log care, review extra time and verify the collector before completing handover.</p>
+            </div>
+          </div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+            <div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+              <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">STEP 04</p>
+              <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Prepare the invoice</h3>
+              <p style="margin:0;">Preview the charges, post the invoice in Odoo and reconcile the payment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Business scenario" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="row align-items-center" style="margin:0;">
+        <div class="col-12 col-lg-5" style="padding:0 10px 20px;">
+          <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">ILLUSTRATIVE SCENARIO</p>
+          <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">One extra hour for Aarav.</h2>
+          <p style="margin:0 0 14px;max-width:430px;">On 29 December 2026, Aarav Patel arrives at 09:00. His booking ends at 17:00. A manager approves an extra hour and reception verifies his uncle Rohan Patel at 18:00. The visit lasts nine hours.</p>
+        </div><div class="col-12 col-lg-7" style="padding:0 10px 20px;">
+          <div style="padding:clamp(16px,3vw,28px);background-color:#F3F0E9;border:1px solid #DDD6CA;border-radius:12px;">
+            <div class="row " style="margin:0;">
+              <div class="col-6" style="padding:0 8px 16px;"><strong class="d-block" style="font-family:Georgia, 'Times New Roman', serif;font-size:clamp(23px,4vw,43px);font-weight:400;line-height:1.08;color:#172940;">8,150</strong><span style="font-size:14px;">Invoice total in INR</span></div>
+              <div class="col-6" style="padding:0 8px 16px;"><strong class="d-block" style="font-family:Georgia, 'Times New Roman', serif;font-size:clamp(23px,4vw,43px);font-weight:400;line-height:1.08;color:#17634D;">5,000</strong><span style="font-size:14px;">Payment in INR</span></div>
+            </div>
+            <div style="padding:14px 8px 0;border-top:1px solid #DDD6CA;">
+              <p style="margin:0 0 14px;"><strong style="color:#79531E;">INR 3,150 outstanding</strong></p>
+              <p style="margin:0;">The monthly fee is INR 8,000. One hour at INR 150 brings the tax-free invoice to INR 8,150. After Priya&#8217;s payment, INR 3,150 remains due.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Business benefits" style="background-color:#10263E;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="row align-items-center" style="margin:0;">
+        <div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+          <p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;">BUSINESS BENEFITS</p>
+          <h2 style="margin:0 0 22px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">Give each shift a clear handover.</h2>
+          <p style="margin:0 0 14px;max-width:450px;">Reception, caregivers and accounts staff can each check the part of the day they are responsible for.</p>
+        </div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+          <ul class="list-unstyled" style="margin:0;padding:0;">
+            <li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">01</span> Check live occupancy before promising a place.</li>
+            <li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">02</span> Keep daily notes with the child&#8217;s visit.</li>
+            <li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">03</span> Check whether a pickup permission is still valid.</li>
+            <li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">04</span> Review corrections alongside the original handover.</li>
+            <li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">05</span> Explain a balance from the invoice and matched payment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Installation and configuration" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="row " style="margin:0;">
+        <div class="col-12 col-lg-4" style="padding:0 10px 20px;">
+          <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">INSTALLATION &amp; CONFIGURATION</p>
+          <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">Set up your first centre.</h2>
+          <p style="margin:0 0 14px;"><strong>Odoo 20 Community</strong><br>base, contacts, mail, hr, account and web</p>
+          <p style="margin:0;">The package includes an English guide and a Gujarati setup guide.</p>
+        </div><div class="col-12 col-lg-8" style="padding:0 10px 20px;">
+          <ol style="margin:0;padding-left:23px;">
+            <li style="padding:0 0 14px 5px;"><strong style="color:#172940;">Install the module.</strong> Back up the database and filestore. Extract golok_preschool_daycare_management into a configured add-ons directory. Restart Odoo, update the Apps list and activate the app.</li>
+            <li style="padding:0 0 14px 5px;"><strong style="color:#172940;">Assign roles.</strong> Choose each user&#8217;s company and daycare role. Give billing staff the required native accounting rights.</li>
+            <li style="padding:0 0 14px 5px;"><strong style="color:#172940;">Configure the centre.</strong> In Configuration, open Centres. Enter the time zone, hours, working days and permitted users. Add rooms and caregivers under Schedule.</li>
+            <li style="padding:0 0 14px 5px;"><strong style="color:#172940;">Set rates and enrol children.</strong> Configure service products and care plans. Add guardians, assignments and authorized collectors. Check the sales journal, currency and taxes.</li>
+            <li style="padding:0 0 14px 5px;"><strong style="color:#172940;">Test before rollout.</strong> Run a sample visit through pickup and billing. For an upgrade, replace the same module folder on a staging copy, restart Odoo, choose Upgrade and compare records and balances.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Frequently asked questions" style="background-color:#F7F6F3;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="row " style="margin:0;">
+        <div class="col-12 col-lg-4" style="padding:0 10px 20px;">
+          <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">Good to know.</h2>
+        </div><div class="col-12 col-lg-8" style="padding:0 10px 20px;">
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Can a booking run overnight?</h3>
+            <p style="margin:0;">No. Visits must fit within the centre&#8217;s operating day.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Does the system prorate monthly fees?</h3>
+            <p style="margin:0;">No. A monthly fee is billed once for the eligible month. Partial months are not automatically prorated.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Who can see confidential reports?</h3>
+            <p style="margin:0;">Daycare administrators and centre managers can print registration, attendance, pickup and daily reports within their access scope. Billing access requires separate permissions.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">What if a guardian revokes permission during pickup?</h3>
+            <p style="margin:0;">Odoo checks the authorization again at handover. If it has been revoked, reception cannot complete the handover with that permission.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Can parents sign in?</h3>
+            <p style="margin:0;">Staff use the Odoo backend. The module does not include a parent portal or third-party integrations.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">How do partial payments work?</h3>
+            <p style="margin:0;">Register and reconcile the payment in Odoo. The invoice shows the unpaid amount.</p>
+          </div>
+          <div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+            <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">What happens when a plan price changes?</h3>
+            <p style="margin:0;">An existing assignment retains its saved rate. End that assignment and create a new one for a revised rate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section aria-label="Golok Technology and support" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+    <div style="max-width:1170px;margin:0 auto;">
+      <div class="text-center" style="max-width:760px;margin:0 auto;">
+        <p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;">PRESCHOOL &amp; DAYCARE</p>
+        <h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;">See a visit from arrival to pickup.</h2>
+        <p style="margin:0 0 14px;font-size:18px;">Ask Golok Technology for a walkthrough of room bookings, daily care, verified pickup and monthly invoicing.</p>
+        <div style="max-width:390px;margin:27px auto 0;padding-top:23px;border-top:1px solid #CBB18A;">
+          <h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;">Golok Technology</h3>
+          <p style="margin:0 0 14px;">For setup help or product support, email our team.</p>
+          <p style="margin:0;"><a href="mailto:patelyash.gokul@gmail.com" style="color:#79531E;font-size:14px;font-weight:700;text-decoration:underline;">patelyash.gokul@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
